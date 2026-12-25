@@ -1,0 +1,179 @@
+{
+  "_panduan_umum": "File konfigurasi Pisang FeGe. Ubah nilai di bawah ini lalu simpan untuk memperbarui harga, jam buka, status darurat, kontak, alamat, dan foto.",
+  "store": {
+    "_bagian_status": "=== STATUS BUKA / TUTUP & PENGUMUMAN MENDADAK ===",
+    "_pilihan_statusMode": "Isi dengan: 'auto' (sesuai jam), 'open' (paksa buka), 'closed' (paksa tutup), 'closing_soon' (segera tutup), atau 'emergency_closed' (tutup darurat)",
+    "statusMode": "auto",
+    "_ket_statusMessage": "Teks status kustom di badge (kosongkan '' untuk default). Contoh: 'Tutup 30 Menit Lagi' atau 'Tutup Darurat (Hujan Deras)'",
+    "statusMessage": "",
+    "_ket_bannerAnnouncement": "Pengumuman darurat merah di atas katalog (kosongkan '' jika tidak ada pengumuman)",
+    "bannerAnnouncement": "",
+    "_bagian_jam_operasional": "=== JAM BUKA & TUTUP TOKO ===",
+    "_ket_jam": "openHour & closeHour memakai format 24 jam (angka 0-23). hoursText adalah teks jam yang tampil di website",
+    "openHour": 14,
+    "closeHour": 22,
+    "hoursText": "14.00 - 22.00 WIB",
+    "openDaysText": "Buka Setiap Hari",
+    "_bagian_alamat": "=== ALAMAT & KOORDINAT LOKASI ===",
+    "address": "Jl. Sunan Giri No. 82, Kawisanyar, Kebomas, Gresik (Teras Giri)",
+    "location": {
+      "_ket_coordinates": "Format: 'latitude, longitude' (dipakai untuk tombol Salin & peta Google Maps)",
+      "coordinates": "-7.1691745, 112.6362787"
+    },
+    "_bagian_kontak": "=== NOMOR WHATSAPP / TELEPON & MEDIA SOSIAL ===",
+    "contact": {
+      "_ket_whatsappNumber": "Nomor WhatsApp tujuan checkout & link wa.me (format internasional tanpa +, awali 62)",
+      "whatsappNumber": "6285895108916",
+      "_ket_whatsappDisplay": "Nomor telepon/WhatsApp yang ditampilkan di tombol footer",
+      "whatsappDisplay": "085895108916",
+      "_ket_sosmed": "Username Instagram & TikTok (tanpa @)",
+      "instagram": "pisang_fege",
+      "tiktok": "pisang_fege"
+    },
+    "_bagian_foto": "=== FOTO LOGO & DEKORASI TOKO ===",
+    "photos": {
+      "logo": "fege.png",
+      "heroDecor": "pisang.webp"
+    }
+  },
+  "_bagian_promo": "=== DAFTAR KODE PROMO (type: 'nominal' atau 'percent') ===",
+  "promoCodes": {
+    "FEGEHEMAT": {
+      "type": "nominal",
+      "value": 2000,
+      "minOrder": 25000,
+      "desc": "Potongan Rp 2.000 (Min. belanja Rp 25.000)"
+    },
+    "TERASGIRI": {
+      "type": "percent",
+      "value": 10,
+      "minOrder": 40000,
+      "desc": "Diskon 10% (Min. belanja Rp 40.000)"
+    }
+  },
+  "_bagian_pembayaran": "=== DETAIL REKENING & E-WALLET PEMBAYARAN ===",
+  "paymentDetails": {
+    "QRIS (Scan Barcode)": {
+      "title": "Pembayaran via QRIS",
+      "desc": "Barcode QRIS resmi Pisang FeGe akan dikirimkan langsung di chat WhatsApp setelah Anda klik tombol Kirim Pesanan.",
+      "copyText": ""
+    },
+    "E-Wallet (DANA / GoPay / OVO / ShopeePay)": {
+      "title": "Transfer E-Wallet (DANA / GoPay / OVO)",
+      "desc": "Nomor Tujuan: 085895108916 (a.n. Fery Ardianto). Silakan kirim bukti transfer di WhatsApp.",
+      "copyText": "085895108916"
+    },
+    "Transfer Bank BCA": {
+      "title": "Transfer Bank BCA",
+      "desc": "No. Rekening BCA: 1234567890 (a.n. Fery Ardianto)",
+      "copyText": "1234567890"
+    }
+  },
+  "_bagian_menu": "=== DAFTAR MENU, HARGA (price) & FOTO PRODUK (image) ===",
+  "menuItems": [
+    {
+      "id": "pisang-original",
+      "name": "Pisang Original",
+      "price": 14000,
+      "category": "utama",
+      "badge": "Klasik",
+      "desc": "Pisang goreng crispy renyah di luar, lembut manis di dalam dengan taburan gula halus spesial.",
+      "image": "images/pisang-original.jpg"
+    },
+    {
+      "id": "pisang-gula-palm",
+      "name": "Pisang Gula Palm",
+      "price": 16000,
+      "category": "utama",
+      "badge": "Favorit",
+      "desc": "Perpaduan pisang crispy hangat dengan karamelisasi gula palm aromatik yang manis legit.",
+      "image": "images/pisang-gula-palm.jpg"
+    },
+    {
+      "id": "pisang-keju",
+      "name": "Pisang Keju",
+      "price": 19000,
+      "category": "utama",
+      "badge": "Best Seller",
+      "desc": "Pisang crispy melimpah parutan keju cheddar gurih berpadu susu kental manis.",
+      "image": "images/pisang-keju.jpg"
+    },
+    {
+      "id": "pisang-coklat",
+      "name": "Pisang Coklat",
+      "price": 19000,
+      "category": "utama",
+      "badge": "Best Seller",
+      "desc": "Lumeran saus coklat premium tebal yang menyelimuti setiap potongan pisang crispy.",
+      "image": "images/pisang-coklat.jpg"
+    },
+    {
+      "id": "pisang-tiramisu",
+      "name": "Pisang Tiramisu",
+      "price": 19000,
+      "category": "utama",
+      "badge": "Lumer",
+      "desc": "Glaze tiramisu creamy dengan aroma kopi lembut yang memanjakan lidah.",
+      "image": "images/pisang-tiramisu.jpg"
+    },
+    {
+      "id": "pisang-cappucino",
+      "name": "Pisang Cappucino",
+      "price": 19000,
+      "category": "utama",
+      "badge": "Aromatik",
+      "desc": "Saus glaze cappucino manis-pahit seimbang, cocok untuk pecinta rasa kopi.",
+      "image": "images/pisang-cappucino.jpg"
+    },
+    {
+      "id": "pisang-greentea",
+      "name": "Pisang Greentea",
+      "price": 20000,
+      "category": "utama",
+      "badge": "Premium",
+      "desc": "Balutan glaze matcha greentea otentik yang wangi, manis, dan super lumer.",
+      "image": "images/pisang-greentea.jpg"
+    },
+    {
+      "id": "mix-2-rasa",
+      "name": "Mix 2 Rasa (Kec. Keju)",
+      "price": 21000,
+      "category": "spesial",
+      "isMix": true,
+      "badge": "Combo 2 Rasa",
+      "desc": "Bebas kombinasikan 2 varian rasa favoritmu dalam 1 box! (Kecuali varian Keju).",
+      "image": "images/mix-2-rasa.jpg"
+    }
+  ],
+  "_bagian_topping": "=== DAFTAR EXTRA TOPPING & HARGA ===",
+  "extraToppings": [
+    {
+      "id": "top-milo",
+      "name": "Milo",
+      "price": 5000
+    },
+    {
+      "id": "top-oreo",
+      "name": "Oreo",
+      "price": 5000
+    },
+    {
+      "id": "top-chocochip",
+      "name": "Choco Chip",
+      "price": 5000
+    },
+    {
+      "id": "top-keju",
+      "name": "Keju",
+      "price": 5000
+    }
+  ],
+  "mixFlavorOptions": [
+    "Original",
+    "Gula Palm",
+    "Coklat",
+    "Tiramisu",
+    "Cappucino",
+    "Greentea"
+  ]
+}

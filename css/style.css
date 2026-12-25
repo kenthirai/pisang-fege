@@ -1,0 +1,22 @@
+/* Mencegah geser horizontal di semua perangkat */
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+/* Mengunci scroll saat preloader aktif */
+body.is-loading {
+    overflow: hidden !important;
+    height: 100vh;
+}
+/* Mengunci scroll halaman belakang saat modal/drawer terbuka */
+body.modal-open {
+    overflow: hidden;
+}
+/* Menyembunyikan scrollbar pada tab kategori jika diperlukan */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
