@@ -454,6 +454,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
             closeCustomModal();
+            closeImageModal();
             const drawer = document.getElementById("cart-drawer");
             if (!drawer.classList.contains("hidden")) {
                 toggleCartDrawer();
@@ -628,39 +629,40 @@ function renderMenu() {
         return `
         <div class="bg-white border-4 border-fege-black rounded-3xl overflow-hidden flex flex-col justify-between shadow-brutal ${isSoldOut ? 'opacity-85' : 'hover:-translate-y-1'} transition-transform">
             <div>
-                <!-- Area Gambar Produk (Rasio 1:1 / Persegi) -->
-                <div class="relative w-full aspect-square bg-fege-light border-b-4 border-fege-black overflow-hidden">
+                <!-- Area Gambar Produk -->
+                <div onclick="openImageModal('${item.id}')" title="Klik untuk perbesar gambar"
+                     class="relative w-full h-40 sm:h-44 bg-fege-light border-b-4 border-fege-black overflow-hidden cursor-pointer group">
                     <img src="${item.image}" alt="${item.name}" loading="lazy"
                          onerror="this.onerror=null; this.src='https://placehold.co/600x600/FEF9C3/121212?text=${encodeURIComponent(item.name)}';"
-                         class="w-full h-full object-cover ${isSoldOut ? 'grayscale opacity-70' : 'hover:scale-105'} transition-transform duration-300">
+                         class="w-full h-full object-cover ${isSoldOut ? 'grayscale opacity-70' : 'group-hover:scale-105'} transition-transform duration-300">
                     
                     <!-- Watermark Sudut Kiri Bawah -->
                     <img src="images/watermark.png" alt="Watermark Pisang FeGe" loading="lazy"
-                         class="absolute bottom-2.5 left-2.5 w-20 sm:w-20 h-auto opacity-75 pointer-events-none select-none drop-shadow-sm">
+                         class="absolute bottom-2 left-2 w-14 h-auto opacity-75 pointer-events-none select-none drop-shadow-sm">
 
-                    <span class="absolute top-3 right-3 ${isSoldOut ? 'bg-red-600 text-white' : 'bg-fege-yellow text-fege-black'} border-2 border-fege-black px-2.5 py-0.5 rounded-xl text-[11px] font-extrabold uppercase shadow-brutal-sm">
+                    <span class="absolute top-2.5 right-2.5 ${isSoldOut ? 'bg-red-600 text-white' : 'bg-fege-yellow text-fege-black'} border-2 border-fege-black px-2 py-0.5 rounded-xl text-[10px] font-extrabold uppercase shadow-brutal-sm">
                         ${isSoldOut ? 'Habis' : item.badge}
                     </span>
                 </div>
-                <div class="p-4 sm:p-5 pb-0">
-                    <h4 class="font-display text-lg sm:text-xl font-bold text-fege-black leading-snug">
+                <div class="p-3.5 sm:p-4 pb-0">
+                    <h4 class="font-display text-base sm:text-lg font-bold text-fege-black leading-snug">
                         ${item.name}
                     </h4>
-                    <p class="text-xs text-gray-600 font-medium mt-1.5 leading-relaxed">
+                    <p class="text-xs text-gray-600 font-medium mt-1 leading-relaxed">
                         ${item.desc}
                     </p>
                 </div>
             </div>
 
-            <div class="p-4 sm:p-5 pt-4 mt-4 border-t-2 border-dashed border-gray-200 flex items-center justify-between gap-2">
+            <div class="p-3.5 sm:p-4 pt-3 mt-3 border-t-2 border-dashed border-gray-200 flex items-center justify-between gap-2">
                 <div>
                     <span class="block text-[10px] font-bold uppercase text-gray-500">Harga</span>
-                    <span class="font-display font-extrabold text-lg sm:text-xl text-fege-black">
+                    <span class="font-display font-extrabold text-base sm:text-lg text-fege-black">
                         ${formatRupiah(item.price)}
                     </span>
                 </div>
                 <button onclick="openCustomModal('${item.id}')" ${isDisabled ? 'disabled' : ''}
-                        class="${isDisabled ? 'bg-gray-300 text-gray-600 cursor-not-allowed' : 'bg-fege-black text-fege-yellow hover:bg-fege-dark active:scale-95'} px-3.5 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm flex items-center gap-1.5 border-2 border-fege-black shadow-brutal-sm transition">
+                        class="${isDisabled ? 'bg-gray-300 text-gray-600 cursor-not-allowed' : 'bg-fege-black text-fege-yellow hover:bg-fege-dark active:scale-95'} px-3 py-2 rounded-xl font-extrabold text-xs flex items-center gap-1.5 border-2 border-fege-black shadow-brutal-sm transition shrink-0">
                     <i class="fa-solid ${btnIcon}"></i>
                     <span>${btnLabel}</span>
                 </button>
@@ -668,6 +670,59 @@ function renderMenu() {
         </div>
         `;
     }).join("");
+}
+
+function openImageModal(itemId) {
+    const item = MENU_ITEMS.find(m => m.id === itemId);
+    if (!item) return;
+
+    const modal = document.getElementById("image-preview-modal");
+    const imgEl = document.getElementById("preview-modal-img");
+    const titleEl = document.getElementById("preview-modal-title");
+    const priceEl = document.getElementById("preview-modal-price");
+    const addBtn = document.getElementById("preview-modal-add-btn");
+
+    titleEl.textContent = item.name;
+    imgEl.src = item.image;
+    imgEl.alt = item.name;
+    priceEl.textContent = formatRupiah(item.price);
+
+    const isSoldOut = Boolean(item.soldOut);
+    const orderBlocked = isOrderingBlocked();
+    const isDisabled = isSoldOut || orderBlocked;
+
+    addBtn.disabled = isDisabled;
+    if (isDisabled) {
+        addBtn.className = "bg-gray-300 text-gray-600 cursor-not-allowed px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm flex items-center gap-1.5 border-2 border-fege-black shadow-brutal-sm transition";
+        addBtn.innerHTML = `<i class="fa-solid ${isSoldOut ? 'fa-ban' : 'fa-lock'}"></i><span>${isSoldOut ? 'Stok Habis' : 'Toko Tutup'}</span>`;
+        addBtn.onclick = null;
+    } else {
+        addBtn.className = "bg-fege-black text-fege-yellow hover:bg-fege-dark px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm flex items-center gap-1.5 border-2 border-fege-black shadow-brutal-sm transition";
+        addBtn.innerHTML = `<i class="fa-solid fa-plus"></i><span>Tambah Pesanan</span>`;
+        addBtn.onclick = () => {
+            closeImageModal();
+            openCustomModal(item.id);
+        };
+    }
+
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+    document.body.classList.add("modal-open");
+}
+
+function closeImageModal() {
+    const modal = document.getElementById("image-preview-modal");
+    if (!modal || modal.classList.contains("hidden")) return;
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+
+    const customModal = document.getElementById("custom-modal");
+    const drawer = document.getElementById("cart-drawer");
+    const customHidden = !customModal || customModal.classList.contains("hidden");
+    const drawerHidden = !drawer || drawer.classList.contains("hidden");
+    if (customHidden && drawerHidden) {
+        document.body.classList.remove("modal-open");
+    }
 }
 
 function openCustomModal(itemId) {

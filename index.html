@@ -276,7 +276,7 @@
 
             <!-- DAFTAR KATALOG MENU -->
             <main class="max-w-5xl mx-auto px-3 sm:px-4 pt-2 pb-10">
-                <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                     <!-- Kartu menu di-render otomatis oleh JavaScript -->
                 </div>
             </main>
@@ -537,6 +537,34 @@
                 <button id="btn-save-item" onclick="confirmAddToCart()" class="w-full bg-fege-black text-fege-yellow hover:bg-fege-dark py-3.5 rounded-2xl font-extrabold text-sm sm:text-base flex items-center justify-between px-5 transition shadow-brutal-sm">
                     <span>Tambah ke Keranjang</span>
                     <span id="modal-subtotal">Rp 19.000</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL POPUP PREVIEW GAMBAR MENU
+         ===================================================================== -->
+    <div id="image-preview-modal" onclick="if (event.target === this) closeImageModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-3 sm:p-4">
+        <div class="bg-white w-full max-w-md border-4 border-fege-black rounded-3xl shadow-brutal-lg overflow-hidden">
+            <div class="bg-fege-yellow border-b-4 border-fege-black px-4 py-3 flex items-center justify-between gap-2">
+                <h3 id="preview-modal-title" class="font-display text-lg font-bold text-fege-black truncate">Nama Menu</h3>
+                <button type="button" onclick="closeImageModal()" class="w-9 h-9 bg-white border-2 border-fege-black rounded-xl flex items-center justify-center hover:bg-fege-black hover:text-white transition font-bold shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="relative w-full aspect-square bg-fege-light overflow-hidden">
+                <img id="preview-modal-img" src="" alt="" class="w-full h-full object-cover">
+                <img src="images/watermark.png" alt="Watermark Pisang FeGe" class="absolute bottom-3 left-3 w-20 h-auto opacity-80 pointer-events-none select-none drop-shadow-sm">
+            </div>
+            <div class="p-4 border-t-4 border-fege-black bg-white flex items-center justify-between gap-3">
+                <div>
+                    <span class="block text-[10px] font-bold uppercase text-gray-500">Harga</span>
+                    <span id="preview-modal-price" class="font-display font-extrabold text-lg text-fege-black">Rp 0</span>
+                </div>
+                <button id="preview-modal-add-btn" type="button" class="bg-fege-black text-fege-yellow hover:bg-fege-dark px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm flex items-center gap-1.5 border-2 border-fege-black shadow-brutal-sm transition">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>Tambah Pesanan</span>
                 </button>
             </div>
         </div>
