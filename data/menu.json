@@ -12,6 +12,18 @@
     "allowOrderWhenClosed": true,
     "_ket_promoEnabled": "true = tampilkan kolom kode promo; false = sembunyikan & nonaktifkan semua kode promo sementara",
     "promoEnabled": false,
+    "_bagian_banner_bawah_hero": "=== BANNER DI BAWAH HERO (enabled: false untuk menyembunyikan; isi 'image' jika ingin pakai banner gambar) ===",
+    "promoBanner": {
+      "enabled": false,
+      "image": "images/banner.webp",
+      "imageAlt": "Banner Promo Pisang FeGe",
+      "imageLink": "#",
+      "badge": "PROMO",
+      "title": "Hemat Pakai Kode FEGEHEMAT!",
+      "desc": "Dapatkan potongan Rp 2.000 untuk minimal belanja Rp 25.000 langsung saat checkout.",
+      "ctaText": "Salin Kode",
+      "ctaCopy": "FEGEHEMAT"
+    },
     "_bagian_jam_operasional": "=== JAM BUKA & TUTUP TOKO ===",
     "_ket_jam": "openHour & closeHour memakai format 24 jam (angka 0-23). hoursText adalah teks jam yang tampil di website",
     "openHour": 14,

@@ -13,6 +13,17 @@ const STORE_CONFIG = {
     bannerAnnouncement: "",
     allowOrderWhenClosed: true,
     promoEnabled: true,
+    promoBanner: {
+        enabled: true,
+        image: "",
+        imageAlt: "Banner Promo Pisang FeGe",
+        imageLink: "",
+        badge: "PROMO",
+        title: "Hemat Pakai Kode FEGEHEMAT!",
+        desc: "Dapatkan potongan Rp 2.000 untuk minimal belanja Rp 25.000 langsung saat checkout.",
+        ctaText: "Salin Kode",
+        ctaCopy: "FEGEHEMAT"
+    },
     openHour: 14,
     closeHour: 22,
     hoursText: "14.00 - 22.00 WIB",
@@ -345,7 +356,110 @@ function applyStoreConfigToDOM() {
         }
     }
 
+    // Banner Promo / Info di Bawah Hero (dapat ditutup pengunjung)
+    renderHeroPromoBanner();
+
     updateStoreStatus();
+}
+
+function getHeroBannerDismissKey() {
+    const b = STORE_CONFIG.promoBanner || {};
+    return `fege_banner_closed_${b.image || ""}_${b.title || ""}_${b.desc || ""}`;
+}
+
+function renderHeroPromoBanner() {
+    const section = document.getElementById("hero-promo-banner");
+    const textCard = document.getElementById("hero-banner-text-card");
+    const imageCard = document.getElementById("hero-banner-image-card");
+    if (!section || !textCard || !imageCard) return;
+
+    const b = STORE_CONFIG.promoBanner || {};
+    const imageSrc = (b.image || "").trim();
+    const hasTextContent = Boolean((b.title || "").trim() || (b.desc || "").trim());
+    let isDismissed = false;
+    try {
+        isDismissed = sessionStorage.getItem(getHeroBannerDismissKey()) === "1";
+    } catch (e) {}
+
+    if (!b.enabled || (!imageSrc && !hasTextContent) || isDismissed) {
+        section.classList.add("hidden");
+        return;
+    }
+
+    if (imageSrc) {
+        const imgEl = document.getElementById("hero-banner-image-el");
+        const linkEl = document.getElementById("hero-banner-image-link");
+        if (imgEl) {
+            imgEl.src = imageSrc;
+            imgEl.alt = (b.imageAlt || "Banner Promo Pisang FeGe").trim();
+        }
+        if (linkEl) {
+            const href = (b.imageLink || "").trim();
+            if (href) {
+                linkEl.href = href;
+                linkEl.classList.remove("pointer-events-none");
+                if (/^https?:\/\//i.test(href)) {
+                    linkEl.target = "_blank";
+                    linkEl.rel = "noopener noreferrer";
+                } else {
+                    linkEl.removeAttribute("target");
+                    linkEl.removeAttribute("rel");
+                }
+            } else {
+                linkEl.removeAttribute("href");
+                linkEl.classList.add("pointer-events-none");
+            }
+        }
+        textCard.classList.add("hidden");
+        imageCard.classList.remove("hidden");
+        section.classList.remove("hidden");
+        return;
+    }
+
+    imageCard.classList.add("hidden");
+    textCard.classList.remove("hidden");
+
+    const badgeEl = document.getElementById("hero-banner-badge");
+    const titleEl = document.getElementById("hero-banner-title");
+    const descEl = document.getElementById("hero-banner-desc");
+    const ctaBtn = document.getElementById("hero-banner-cta");
+    const ctaTextEl = document.getElementById("hero-banner-cta-text");
+
+    if (badgeEl) {
+        if ((b.badge || "").trim()) {
+            badgeEl.textContent = b.badge.trim();
+            badgeEl.classList.remove("hidden");
+        } else {
+            badgeEl.classList.add("hidden");
+        }
+    }
+    if (titleEl) titleEl.textContent = b.title || "";
+    if (descEl) descEl.textContent = b.desc || "";
+
+    if (ctaBtn && ctaTextEl) {
+        if ((b.ctaCopy || "").trim()) {
+            ctaTextEl.textContent = (b.ctaText || "Salin").trim();
+            ctaBtn.classList.remove("hidden");
+        } else {
+            ctaBtn.classList.add("hidden");
+        }
+    }
+
+    section.classList.remove("hidden");
+}
+
+function closeHeroBanner() {
+    const section = document.getElementById("hero-promo-banner");
+    if (section) section.classList.add("hidden");
+    try {
+        sessionStorage.setItem(getHeroBannerDismissKey(), "1");
+    } catch (e) {}
+}
+
+function handlePromoBannerCta() {
+    const code = ((STORE_CONFIG.promoBanner || {}).ctaCopy || "").trim();
+    if (!code) return;
+    copyTextToClipboard(code, `Kode ${code} berhasil disalin!`);
 }
 
 async function loadMenuData() {
@@ -371,6 +485,12 @@ async function loadMenuData() {
             }
             if (typeof data.store.promoEnabled === "boolean") {
                 STORE_CONFIG.promoEnabled = data.store.promoEnabled;
+            }
+            if (data.store.promoBanner && typeof data.store.promoBanner === "object") {
+                STORE_CONFIG.promoBanner = {
+                    ...STORE_CONFIG.promoBanner,
+                    ...data.store.promoBanner
+                };
             }
             if (typeof data.store.openHour === "number") {
                 STORE_CONFIG.openHour = data.store.openHour;
