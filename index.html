@@ -1084,6 +1084,11 @@
                             <img src="${item.image}" alt="${item.name}"
                                  onerror="this.onerror=null; this.src='https://placehold.co/600x600/FEF9C3/121212?text=${encodeURIComponent(item.name)}';"
                                  class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                            
+                            <!-- Watermark Sudut Kanan Bawah -->
+                            <img src="images/watermark.png" alt="Watermark Pisang FeGe"
+                                 class="absolute bottom-2.5 left-2.5 w-20 sm:w-20 h-auto opacity-75 pointer-events-none select-none drop-shadow-sm">
+
                             <span class="absolute top-3 right-3 bg-fege-yellow border-2 border-fege-black px-2.5 py-0.5 rounded-xl text-[11px] font-extrabold uppercase shadow-brutal-sm">
                                 ${item.badge}
                             </span>
@@ -1537,7 +1542,8 @@ Mohon konfirmasi pesanan saya ya Kak, terima kasih! 🙏`;
             
             window.open(waUrl, "_blank");
         }
-                // Logika Tombol Back to Top
+
+        // Logika Tombol Back to Top
         const backToTopBtn = document.getElementById("back-to-top-btn");
 
         window.addEventListener("scroll", () => {
@@ -1557,7 +1563,7 @@ Mohon konfirmasi pesanan saya ya Kak, terima kasih! 🙏`;
                 behavior: "smooth"
             });
         }
-
     </script>
+
 </body>
 </html>
