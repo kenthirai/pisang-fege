@@ -10,6 +10,8 @@
     "bannerAnnouncement": "",
     "_ket_allowOrderWhenClosed": "true = tetap bisa pesan/pre-order saat tutup; false = tutup pemesanan saat status tutup/tutup darurat",
     "allowOrderWhenClosed": true,
+    "_ket_promoEnabled": "true = tampilkan kolom kode promo; false = sembunyikan & nonaktifkan semua kode promo sementara",
+    "promoEnabled": false,
     "_bagian_jam_operasional": "=== JAM BUKA & TUTUP TOKO ===",
     "_ket_jam": "openHour & closeHour memakai format 24 jam (angka 0-23). hoursText adalah teks jam yang tampil di website",
     "openHour": 14,
@@ -38,15 +40,17 @@
       "heroDecor": "pisang.webp"
     }
   },
-  "_bagian_promo": "=== DAFTAR KODE PROMO (type: 'nominal' atau 'percent') ===",
+  "_bagian_promo": "=== DAFTAR KODE PROMO (active: false untuk nonaktifkan kode tertentu, type: 'nominal' atau 'percent') ===",
   "promoCodes": {
     "FEGEHEMAT": {
+      "active": true,
       "type": "nominal",
       "value": 2000,
       "minOrder": 25000,
       "desc": "Potongan Rp 2.000 (Min. belanja Rp 25.000)"
     },
     "TERASGIRI": {
+      "active": true,
       "type": "percent",
       "value": 10,
       "minOrder": 40000,

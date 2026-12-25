@@ -12,6 +12,7 @@ const STORE_CONFIG = {
     statusMessage: "",
     bannerAnnouncement: "",
     allowOrderWhenClosed: true,
+    promoEnabled: true,
     openHour: 14,
     closeHour: 22,
     hoursText: "14.00 - 22.00 WIB",
@@ -367,6 +368,9 @@ async function loadMenuData() {
             }
             if (typeof data.store.allowOrderWhenClosed === "boolean") {
                 STORE_CONFIG.allowOrderWhenClosed = data.store.allowOrderWhenClosed;
+            }
+            if (typeof data.store.promoEnabled === "boolean") {
+                STORE_CONFIG.promoEnabled = data.store.promoEnabled;
             }
             if (typeof data.store.openHour === "number") {
                 STORE_CONFIG.openHour = data.store.openHour;
@@ -848,10 +852,24 @@ function setQuickPickup(label) {
     document.getElementById("pickup-time").value = label;
 }
 
+function getActivePromoCodes() {
+    if (STORE_CONFIG.promoEnabled === false) return [];
+    return Object.entries(STORE_CONFIG.promoCodes || {})
+        .filter(([, promo]) => promo && promo.active !== false)
+        .map(([code]) => code);
+}
+
 function applyPromoCode() {
     const code = document.getElementById("promo-code-input").value.trim().toUpperCase();
     const feedback = document.getElementById("promo-feedback");
     const subtotal = cart.reduce((sum, item) => sum + (item.unitPrice * item.qty), 0);
+
+    if (STORE_CONFIG.promoEnabled === false) {
+        appliedPromo = null;
+        feedback.classList.add("hidden");
+        updateCartUI();
+        return;
+    }
 
     if (!code) {
         appliedPromo = null;
@@ -864,6 +882,14 @@ function applyPromoCode() {
     if (!promo) {
         appliedPromo = null;
         feedback.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i> Kode promo tidak valid.`;
+        feedback.className = "text-[11px] font-bold text-red-600 block";
+        updateCartUI();
+        return;
+    }
+
+    if (promo.active === false) {
+        appliedPromo = null;
+        feedback.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i> Kode promo ${code} sedang tidak aktif.`;
         feedback.className = "text-[11px] font-bold text-red-600 block";
         updateCartUI();
         return;
@@ -956,7 +982,19 @@ function updateCartUI() {
 
     toolsBar.classList.remove("hidden");
     document.getElementById("cart-summary-count").textContent = `${totalItems} porsi di keranjang`;
-    promoSection.classList.remove("hidden");
+
+    const activePromos = getActivePromoCodes();
+    const promoLabel = document.getElementById("promo-section-label");
+    if (activePromos.length > 0) {
+        promoSection.classList.remove("hidden");
+        if (promoLabel) {
+            promoLabel.innerHTML = `Punya Kode Promo? (Coba: <span class="underline">${activePromos[0]}</span>)`;
+        }
+    } else {
+        promoSection.classList.add("hidden");
+        appliedPromo = null;
+    }
+
     formSection.classList.remove("hidden");
     footerSection.classList.remove("hidden");
 
