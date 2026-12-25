@@ -8,6 +8,8 @@
     "statusMessage": "",
     "_ket_bannerAnnouncement": "Pengumuman darurat merah di atas katalog (kosongkan '' jika tidak ada pengumuman)",
     "bannerAnnouncement": "",
+    "_ket_allowOrderWhenClosed": "true = tetap bisa pesan/pre-order saat tutup; false = tutup pemesanan saat status tutup/tutup darurat",
+    "allowOrderWhenClosed": true,
     "_bagian_jam_operasional": "=== JAM BUKA & TUTUP TOKO ===",
     "_ket_jam": "openHour & closeHour memakai format 24 jam (angka 0-23). hoursText adalah teks jam yang tampil di website",
     "openHour": 14,
@@ -69,103 +71,115 @@
       "copyText": "1234567890"
     }
   },
-  "_bagian_menu": "=== DAFTAR MENU, HARGA (price) & FOTO PRODUK (image) ===",
+  "_bagian_menu": "=== DAFTAR MENU, HARGA (price), FOTO (image .webp) & STOK (soldOut: true jika habis) ===",
   "menuItems": [
     {
       "id": "pisang-original",
       "name": "Pisang Original",
       "price": 14000,
+      "soldOut": false,
       "category": "utama",
       "badge": "Klasik",
       "desc": "Pisang goreng crispy renyah di luar, lembut manis di dalam dengan taburan gula halus spesial.",
-      "image": "images/pisang-original.jpg"
+      "image": "images/pisang-original.webp"
     },
     {
       "id": "pisang-gula-palm",
       "name": "Pisang Gula Palm",
       "price": 16000,
+      "soldOut": false,
       "category": "utama",
       "badge": "Favorit",
       "desc": "Perpaduan pisang crispy hangat dengan karamelisasi gula palm aromatik yang manis legit.",
-      "image": "images/pisang-gula-palm.jpg"
+      "image": "images/pisang-gula-palm.webp"
     },
     {
       "id": "pisang-keju",
       "name": "Pisang Keju",
       "price": 19000,
+      "soldOut": false,
       "category": "utama",
       "badge": "Best Seller",
       "desc": "Pisang crispy melimpah parutan keju cheddar gurih berpadu susu kental manis.",
-      "image": "images/pisang-keju.jpg"
+      "image": "images/pisang-keju.webp"
     },
     {
       "id": "pisang-coklat",
       "name": "Pisang Coklat",
       "price": 19000,
+      "soldOut": false,
       "category": "utama",
       "badge": "Best Seller",
       "desc": "Lumeran saus coklat premium tebal yang menyelimuti setiap potongan pisang crispy.",
-      "image": "images/pisang-coklat.jpg"
+      "image": "images/pisang-coklat.webp"
     },
     {
       "id": "pisang-tiramisu",
       "name": "Pisang Tiramisu",
       "price": 19000,
+      "soldOut": false,
       "category": "utama",
       "badge": "Lumer",
       "desc": "Glaze tiramisu creamy dengan aroma kopi lembut yang memanjakan lidah.",
-      "image": "images/pisang-tiramisu.jpg"
+      "image": "images/pisang-tiramisu.webp"
     },
     {
       "id": "pisang-cappucino",
       "name": "Pisang Cappucino",
       "price": 19000,
+      "soldOut": false,
       "category": "utama",
       "badge": "Aromatik",
       "desc": "Saus glaze cappucino manis-pahit seimbang, cocok untuk pecinta rasa kopi.",
-      "image": "images/pisang-cappucino.jpg"
+      "image": "images/pisang-cappucino.webp"
     },
     {
       "id": "pisang-greentea",
       "name": "Pisang Greentea",
       "price": 20000,
+      "soldOut": false,
       "category": "utama",
       "badge": "Premium",
       "desc": "Balutan glaze matcha greentea otentik yang wangi, manis, dan super lumer.",
-      "image": "images/pisang-greentea.jpg"
+      "image": "images/pisang-greentea.webp"
     },
     {
       "id": "mix-2-rasa",
       "name": "Mix 2 Rasa (Kec. Keju)",
       "price": 21000,
+      "soldOut": false,
       "category": "spesial",
       "isMix": true,
       "badge": "Combo 2 Rasa",
       "desc": "Bebas kombinasikan 2 varian rasa favoritmu dalam 1 box! (Kecuali varian Keju).",
-      "image": "images/mix-2-rasa.jpg"
+      "image": "images/mix-2-rasa.webp"
     }
   ],
-  "_bagian_topping": "=== DAFTAR EXTRA TOPPING & HARGA ===",
+  "_bagian_topping": "=== DAFTAR EXTRA TOPPING, HARGA & STOK (soldOut: true jika habis) ===",
   "extraToppings": [
     {
       "id": "top-milo",
       "name": "Milo",
-      "price": 5000
+      "price": 5000,
+      "soldOut": false
     },
     {
       "id": "top-oreo",
       "name": "Oreo",
-      "price": 5000
+      "price": 5000,
+      "soldOut": false
     },
     {
       "id": "top-chocochip",
       "name": "Choco Chip",
-      "price": 5000
+      "price": 5000,
+      "soldOut": false
     },
     {
       "id": "top-keju",
       "name": "Keju",
-      "price": 5000
+      "price": 5000,
+      "soldOut": false
     }
   ],
   "mixFlavorOptions": [

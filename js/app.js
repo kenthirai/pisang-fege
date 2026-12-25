@@ -11,6 +11,7 @@ const STORE_CONFIG = {
     statusMode: "auto", // "auto", "open", "closed", "closing_soon", "emergency_closed"
     statusMessage: "",
     bannerAnnouncement: "",
+    allowOrderWhenClosed: true,
     openHour: 14,
     closeHour: 22,
     hoursText: "14.00 - 22.00 WIB",
@@ -59,7 +60,7 @@ let MENU_ITEMS = [
         category: "utama",
         badge: "Klasik",
         desc: "Pisang goreng crispy renyah di luar, lembut manis di dalam dengan taburan gula halus spesial.",
-        image: "images/pisang-original.jpg"
+        image: "images/pisang-original.webp"
     },
     {
         id: "pisang-gula-palm",
@@ -68,7 +69,7 @@ let MENU_ITEMS = [
         category: "utama",
         badge: "Favorit",
         desc: "Perpaduan pisang crispy hangat dengan karamelisasi gula palm aromatik yang manis legit.",
-        image: "images/pisang-gula-palm.jpg"
+        image: "images/pisang-gula-palm.webp"
     },
     {
         id: "pisang-keju",
@@ -77,7 +78,7 @@ let MENU_ITEMS = [
         category: "utama",
         badge: "Best Seller",
         desc: "Pisang crispy melimpah parutan keju cheddar gurih berpadu susu kental manis.",
-        image: "images/pisang-keju.jpg"
+        image: "images/pisang-keju.webp"
     },
     {
         id: "pisang-coklat",
@@ -86,7 +87,7 @@ let MENU_ITEMS = [
         category: "utama",
         badge: "Best Seller",
         desc: "Lumeran saus coklat premium tebal yang menyelimuti setiap potongan pisang crispy.",
-        image: "images/pisang-coklat.jpg"
+        image: "images/pisang-coklat.webp"
     },
     {
         id: "pisang-tiramisu",
@@ -95,7 +96,7 @@ let MENU_ITEMS = [
         category: "utama",
         badge: "Lumer",
         desc: "Glaze tiramisu creamy dengan aroma kopi lembut yang memanjakan lidah.",
-        image: "images/pisang-tiramisu.jpg"
+        image: "images/pisang-tiramisu.webp"
     },
     {
         id: "pisang-cappucino",
@@ -104,7 +105,7 @@ let MENU_ITEMS = [
         category: "utama",
         badge: "Aromatik",
         desc: "Saus glaze cappucino manis-pahit seimbang, cocok untuk pecinta rasa kopi.",
-        image: "images/pisang-cappucino.jpg"
+        image: "images/pisang-cappucino.webp"
     },
     {
         id: "pisang-greentea",
@@ -113,7 +114,7 @@ let MENU_ITEMS = [
         category: "utama",
         badge: "Premium",
         desc: "Balutan glaze matcha greentea otentik yang wangi, manis, dan super lumer.",
-        image: "images/pisang-greentea.jpg"
+        image: "images/pisang-greentea.webp"
     },
     {
         id: "mix-2-rasa",
@@ -123,7 +124,7 @@ let MENU_ITEMS = [
         isMix: true,
         badge: "Combo 2 Rasa",
         desc: "Bebas kombinasikan 2 varian rasa favoritmu dalam 1 box! (Kecuali varian Keju).",
-        image: "images/mix-2-rasa.jpg"
+        image: "images/mix-2-rasa.webp"
     }
 ];
 
@@ -185,7 +186,7 @@ function initCirclePreloader() {
         } else if (pct < 100) {
             statusText.textContent = "Hampir siap disajikan...";
         } else {
-            statusText.textContent = "Selamat datang di Pisang FeGe! 🍌";
+            statusText.innerHTML = `<i class="fa-solid fa-circle-check text-green-700 mr-1"></i> Selamat datang di Pisang FeGe!`;
         }
     };
 
@@ -364,6 +365,9 @@ async function loadMenuData() {
             if (typeof data.store.bannerAnnouncement === "string") {
                 STORE_CONFIG.bannerAnnouncement = data.store.bannerAnnouncement.trim();
             }
+            if (typeof data.store.allowOrderWhenClosed === "boolean") {
+                STORE_CONFIG.allowOrderWhenClosed = data.store.allowOrderWhenClosed;
+            }
             if (typeof data.store.openHour === "number") {
                 STORE_CONFIG.openHour = data.store.openHour;
             }
@@ -496,6 +500,18 @@ function switchPage(page) {
     window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+function isStoreCurrentlyOpen() {
+    const mode = (STORE_CONFIG.statusMode || "auto").toLowerCase();
+    if (mode === "open" || mode === "closing_soon") return true;
+    if (mode === "closed" || mode === "emergency_closed") return false;
+    const hour = new Date().getHours();
+    return hour >= STORE_CONFIG.openHour && hour < STORE_CONFIG.closeHour;
+}
+
+function isOrderingBlocked() {
+    return !isStoreCurrentlyOpen() && STORE_CONFIG.allowOrderWhenClosed === false;
+}
+
 function updateStoreStatus() {
     const now = new Date();
     const hour = now.getHours();
@@ -590,7 +606,7 @@ function renderMenu() {
     if (filtered.length === 0) {
         grid.innerHTML = `
             <div class="col-span-full bg-white border-4 border-fege-black rounded-3xl p-8 text-center shadow-brutal">
-                <p class="text-3xl mb-2">🔍</p>
+                <p class="text-3xl mb-2 text-fege-black"><i class="fa-solid fa-magnifying-glass"></i></p>
                 <p class="font-display font-bold text-lg text-fege-black">Menu tidak ditemukan</p>
                 <p class="text-xs text-gray-600 mt-1">Coba kata kunci lain atau klik "Semua Menu".</p>
             </div>
@@ -598,21 +614,28 @@ function renderMenu() {
         return;
     }
 
-    grid.innerHTML = filtered.map(item => `
-        <div class="bg-white border-4 border-fege-black rounded-3xl overflow-hidden flex flex-col justify-between shadow-brutal hover:-translate-y-1 transition-transform">
+    grid.innerHTML = filtered.map(item => {
+        const isSoldOut = Boolean(item.soldOut);
+        const orderBlocked = isOrderingBlocked();
+        const isDisabled = isSoldOut || orderBlocked;
+        const btnLabel = isSoldOut ? "Stok Habis" : orderBlocked ? "Tutup" : "Tambah";
+        const btnIcon = isSoldOut ? "fa-ban" : orderBlocked ? "fa-lock" : "fa-plus";
+
+        return `
+        <div class="bg-white border-4 border-fege-black rounded-3xl overflow-hidden flex flex-col justify-between shadow-brutal ${isSoldOut ? 'opacity-85' : 'hover:-translate-y-1'} transition-transform">
             <div>
                 <!-- Area Gambar Produk (Rasio 1:1 / Persegi) -->
                 <div class="relative w-full aspect-square bg-fege-light border-b-4 border-fege-black overflow-hidden">
-                    <img src="${item.image}" alt="${item.name}"
+                    <img src="${item.image}" alt="${item.name}" loading="lazy"
                          onerror="this.onerror=null; this.src='https://placehold.co/600x600/FEF9C3/121212?text=${encodeURIComponent(item.name)}';"
-                         class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                         class="w-full h-full object-cover ${isSoldOut ? 'grayscale opacity-70' : 'hover:scale-105'} transition-transform duration-300">
                     
-                    <!-- Watermark Sudut Kanan Bawah -->
-                    <img src="images/watermark.png" alt="Watermark Pisang FeGe"
+                    <!-- Watermark Sudut Kiri Bawah -->
+                    <img src="images/watermark.png" alt="Watermark Pisang FeGe" loading="lazy"
                          class="absolute bottom-2.5 left-2.5 w-20 sm:w-20 h-auto opacity-75 pointer-events-none select-none drop-shadow-sm">
 
-                    <span class="absolute top-3 right-3 bg-fege-yellow border-2 border-fege-black px-2.5 py-0.5 rounded-xl text-[11px] font-extrabold uppercase shadow-brutal-sm">
-                        ${item.badge}
+                    <span class="absolute top-3 right-3 ${isSoldOut ? 'bg-red-600 text-white' : 'bg-fege-yellow text-fege-black'} border-2 border-fege-black px-2.5 py-0.5 rounded-xl text-[11px] font-extrabold uppercase shadow-brutal-sm">
+                        ${isSoldOut ? 'Habis' : item.badge}
                     </span>
                 </div>
                 <div class="p-4 sm:p-5 pb-0">
@@ -632,19 +655,28 @@ function renderMenu() {
                         ${formatRupiah(item.price)}
                     </span>
                 </div>
-                <button onclick="openCustomModal('${item.id}')" 
-                        class="bg-fege-black text-fege-yellow hover:bg-fege-dark active:scale-95 px-3.5 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm flex items-center gap-1.5 border-2 border-fege-black shadow-brutal-sm transition">
-                    <i class="fa-solid fa-plus"></i>
-                    <span>Tambah</span>
+                <button onclick="openCustomModal('${item.id}')" ${isDisabled ? 'disabled' : ''}
+                        class="${isDisabled ? 'bg-gray-300 text-gray-600 cursor-not-allowed' : 'bg-fege-black text-fege-yellow hover:bg-fege-dark active:scale-95'} px-3.5 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm flex items-center gap-1.5 border-2 border-fege-black shadow-brutal-sm transition">
+                    <i class="fa-solid ${btnIcon}"></i>
+                    <span>${btnLabel}</span>
                 </button>
             </div>
         </div>
-    `).join("");
+        `;
+    }).join("");
 }
 
 function openCustomModal(itemId) {
+    if (isOrderingBlocked()) {
+        showToast("Maaf, toko sedang tutup. Pemesanan sementara ditutup.");
+        return;
+    }
     const item = MENU_ITEMS.find(m => m.id === itemId);
     if (!item) return;
+    if (item.soldOut) {
+        showToast(`Maaf, ${item.name} sedang habis!`);
+        return;
+    }
 
     activeModalItem = item;
     modalQty = 1;
@@ -669,15 +701,19 @@ function openCustomModal(itemId) {
     }
 
     const toppingList = document.getElementById("topping-options-list");
-    toppingList.innerHTML = EXTRA_TOPPINGS.map(top => `
-        <label class="flex items-center justify-between bg-gray-50 border-2 border-fege-black px-3.5 py-2.5 rounded-xl cursor-pointer hover:bg-fege-light transition">
+    toppingList.innerHTML = EXTRA_TOPPINGS.map(top => {
+        const isTopSoldOut = Boolean(top.soldOut);
+        return `
+        <label class="flex items-center justify-between ${isTopSoldOut ? 'bg-gray-200 opacity-60 cursor-not-allowed' : 'bg-gray-50 cursor-pointer hover:bg-fege-light'} border-2 border-fege-black px-3.5 py-2.5 rounded-xl transition">
             <div class="flex items-center gap-2.5">
-                <input type="checkbox" name="extra_topping" value="${top.id}" onchange="updateModalSubtotal()" class="w-4 h-4 accent-fege-black">
+                <input type="checkbox" name="extra_topping" value="${top.id}" ${isTopSoldOut ? 'disabled' : ''} onchange="updateModalSubtotal()" class="w-4 h-4 accent-fege-black">
                 <span class="font-bold text-xs sm:text-sm text-fege-black">${top.name}</span>
+                ${isTopSoldOut ? '<span class="text-[10px] font-extrabold uppercase bg-red-600 text-white px-1.5 py-0.5 rounded-md">Habis</span>' : ''}
             </div>
             <span class="text-xs font-extrabold text-fege-black">+${formatRupiah(top.price)}</span>
         </label>
-    `).join("");
+        `;
+    }).join("");
 
     updateModalSubtotal();
     const modal = document.getElementById("custom-modal");
@@ -827,7 +863,7 @@ function applyPromoCode() {
     const promo = STORE_CONFIG.promoCodes[code];
     if (!promo) {
         appliedPromo = null;
-        feedback.textContent = "❌ Kode promo tidak valid.";
+        feedback.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i> Kode promo tidak valid.`;
         feedback.className = "text-[11px] font-bold text-red-600 block";
         updateCartUI();
         return;
@@ -835,14 +871,14 @@ function applyPromoCode() {
 
     if (subtotal < promo.minOrder) {
         appliedPromo = null;
-        feedback.textContent = `⚠️ Minimal belanja ${formatRupiah(promo.minOrder)} untuk kode ${code}.`;
+        feedback.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-1"></i> Minimal belanja ${formatRupiah(promo.minOrder)} untuk kode ${code}.`;
         feedback.className = "text-[11px] font-bold text-amber-700 block";
         updateCartUI();
         return;
     }
 
     appliedPromo = { code, ...promo };
-    feedback.textContent = `✅ Promo ${code} aktif: ${promo.desc}`;
+    feedback.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> Promo ${code} aktif: ${promo.desc}`;
     feedback.className = "text-[11px] font-bold text-green-700 block";
     updateCartUI();
     showToast(`Kode promo ${code} berhasil diterapkan!`);
@@ -904,8 +940,8 @@ function updateCartUI() {
     if (cart.length === 0) {
         container.innerHTML = `
             <div class="text-center py-12 px-4">
-                <div class="w-16 h-16 bg-fege-light border-2 border-fege-black rounded-2xl flex items-center justify-center text-3xl mx-auto mb-3">
-                    🛒
+                <div class="w-16 h-16 bg-fege-light border-2 border-fege-black rounded-2xl flex items-center justify-center text-3xl text-fege-black mx-auto mb-3">
+                    <i class="fa-solid fa-cart-shopping"></i>
                 </div>
                 <p class="font-display font-bold text-lg text-fege-black">Keranjang Masih Kosong</p>
                 <p class="text-xs text-gray-600 mt-1">Yuk pilih menu Pisang FeGe favoritmu terlebih dahulu!</p>
@@ -1052,6 +1088,20 @@ function copyOrderSummary() {
 
 function sendWhatsAppOrder() {
     if (cart.length === 0) return;
+
+    if (isOrderingBlocked()) {
+        showToast("Maaf, toko sedang tutup. Pemesanan sementara ditutup.");
+        return;
+    }
+
+    const soldOutItem = cart.find(c => {
+        const menuObj = MENU_ITEMS.find(m => m.id === c.id);
+        return menuObj && menuObj.soldOut;
+    });
+    if (soldOutItem) {
+        showToast(`Maaf, ${soldOutItem.name} baru saja habis. Silakan hapus dari keranjang.`);
+        return;
+    }
 
     const custName = document.getElementById("cust-name").value.trim();
     const pickupTime = document.getElementById("pickup-time").value.trim();
