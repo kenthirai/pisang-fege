@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MerchantCalc Pro — Kalkulator ShopeeFood, GrabFood &amp; GoFood</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            accent: '#FACC15',
+            obsidian: '#09090B',
+            surface: '#121216',
+            card: '#18181D',
+            borderline: '#27272F',
+            shopeefood: '#EE4D2D',
+            grabfood: '#00B14F',
+            gofood: '#EE2737',
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body
+  class="bg-obsidian text-zinc-100 font-sans antialiased min-h-screen selection:bg-accent selection:text-black overflow-x-hidden">
+
+  <!-- Toast -->
+  <div id="toast"
+    class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div
+      class="bg-accent text-black font-bold px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 border border-yellow-300 text-xs sm:text-sm">
+      <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i>
+      <span id="toast-message">Berhasil!</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-obsidian/95 backdrop-blur-md border-b border-borderline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="flex items-start sm:items-center gap-3 min-w-0">
+          <div
+            class="w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-xl overflow-hidden bg-card border border-borderline flex items-center justify-center shadow-lg shadow-yellow-500/15">
+            <img src="logo.svg" alt="MerchantCalc Pro Logo" class="w-full h-full object-contain" />
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white leading-tight">
+                Merchant<span class="text-accent">Calc</span> Pro
+              </h1>
+              <span
+                class="inline-flex items-center text-[10px] font-bold uppercase tracking-wider bg-card border border-borderline text-accent px-2.5 py-0.5 rounded-full whitespace-nowrap">
+                ShopeeFood, GrabFood &amp; GoFood
+              </span>
+            </div>
+            <p class="text-[11px] sm:text-xs text-zinc-400 mt-0.5 leading-snug">
+              Kalkulator Voucher Exclusive, Flash Sale, Deals, Grab Booster 38%, Super Deals 30%, &amp; GoFood Maksimal PRO
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full lg:w-auto lg:justify-end pt-2 lg:pt-0 border-t border-borderline/60 lg:border-t-0">
+          <button type="button" onclick="openSavedMenusModal()"
+            class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-card border border-borderline hover:border-accent text-xs font-semibold text-zinc-200 transition">
+            <i data-lucide="bookmark" class="w-3.5 h-3.5 text-accent"></i>
+            <span>Menu Tersimpan (<span id="saved-count">0</span>)</span>
+          </button>
+          <button type="button" onclick="copySummaryToClipboard()"
+            class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-card border border-borderline hover:border-accent text-xs font-semibold text-zinc-200 transition">
+            <i data-lucide="copy" class="w-3.5 h-3.5 text-accent"></i>
+            <span>Salin Ringkasan</span>
+          </button>
+          <button type="button" onclick="exportComparisonCSV()"
+            class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-card border border-borderline hover:border-accent text-xs font-semibold text-zinc-200 transition">
+            <i data-lucide="download" class="w-3.5 h-3.5 text-emerald-400"></i>
+            <span>Export CSV</span>
+          </button>
+          <button type="button" onclick="resetDefault()"
+            class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-card border border-borderline hover:border-red-400 text-xs font-semibold text-zinc-300 transition">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 text-zinc-400"></i>
+            <span>Reset</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <!-- Banner Sponsor / Info (Dapat Ditutup) -->
+    <section id="sponsor-banner-section">
+      <div class="rounded-2xl bg-card border border-borderline overflow-hidden shadow-xl">
+        <div class="px-3.5 py-1.5 bg-obsidian/90 border-b border-borderline flex items-center justify-between gap-2">
+          <span id="sponsor-badge-text" class="text-[10px] font-bold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
+            <i data-lucide="megaphone" class="w-3 h-3 text-accent"></i>
+            Sponsor Partner
+          </span>
+          <button type="button" onclick="closeSponsorBanner()" title="Sembunyikan banner"
+            class="text-[11px] text-zinc-400 hover:text-white flex items-center gap-1 transition">
+            <span>Tutup</span>
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+
+        <a id="sponsor-image-wrapper" href="#" target="_blank" rel="noopener noreferrer" class="hidden block w-full bg-surface">
+          <img id="sponsor-banner-img" src="" alt="Banner Sponsor" class="w-full h-auto block object-contain" />
+        </a>
+
+        <div id="sponsor-default-wrapper" class="relative bg-gradient-to-r from-surface via-zinc-900 to-surface px-4 py-4 sm:px-7 sm:py-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start sm:items-center gap-3.5 min-w-0">
+              <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-accent/15 border border-accent/40 text-accent flex items-center justify-center shrink-0">
+                <i data-lucide="sparkles" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+              </div>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2 mb-0.5">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-accent text-black">
+                    Slot Banner 1200×240 px
+                  </span>
+                  <span id="sponsor-subtag" class="text-[11px] text-zinc-400">
+                    Promosikan Kemasan, Bahan Baku, atau Aplikasi Kasir Anda
+                  </span>
+                </div>
+                <h2 id="sponsor-title" class="text-sm sm:text-base lg:text-lg font-extrabold text-white leading-snug">
+                  Ingin Produk atau Layanan Kuliner Anda Tampil di Sini?
+                </h2>
+                <p id="sponsor-desc" class="text-xs text-zinc-400 mt-0.5 leading-relaxed">
+                  Ganti gambar banner Anda sendiri (1200×240 px) atau teks promo melalui pengaturan <code class="text-accent font-mono">SPONSOR_CONFIG</code> di <code class="text-accent font-mono">app.js</code>.
+                </p>
+              </div>
+            </div>
+            <a id="sponsor-cta-btn" href="#markup-heading"
+              class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-accent hover:bg-yellow-300 text-black text-xs font-extrabold transition shadow-lg shadow-yellow-500/15 whitespace-nowrap">
+              <span id="sponsor-cta-label">Cek Simulasi Markup</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Platform Switcher -->
+    <div class="flex flex-wrap items-center justify-between gap-3 bg-card border border-borderline rounded-2xl p-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-bold text-zinc-400 px-1">Pilih Platform:</span>
+        <button type="button" id="btnPlatformSF" onclick="switchPlatform('shopeefood')"
+          class="px-4 py-2 rounded-xl text-xs font-extrabold bg-shopeefood text-white shadow-lg shadow-orange-500/20 transition flex items-center gap-2">
+          <span>ShopeeFood</span>
+        </button>
+        <button type="button" id="btnPlatformGrab" onclick="switchPlatform('grabfood')"
+          class="px-4 py-2 rounded-xl text-xs font-bold bg-surface border border-borderline text-zinc-300 hover:border-grabfood transition flex items-center gap-2">
+          <span>GrabFood</span>
+        </button>
+        <button type="button" id="btnPlatformGoFood" onclick="switchPlatform('gofood')"
+          class="px-4 py-2 rounded-xl text-xs font-bold bg-surface border border-borderline text-zinc-300 hover:border-gofood transition flex items-center gap-2">
+          <span>GoFood</span>
+        </button>
+      </div>
+      <span id="platformBadge" class="text-[11px] text-zinc-400 px-2">
+        Aktif: <strong class="text-shopeefood">ShopeeFood</strong> (8 Paket Exclusive + Flash Sale &amp; Deals)
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- PANEL KIRI: INPUT & PENGATURAN (5 Kolom) -->
+      <div class="lg:col-span-5 space-y-5 min-w-0">
+
+        <!-- 1. Informasi Produk & Modal -->
+        <section class="bg-card border border-borderline rounded-2xl p-4 sm:p-5 shadow-xl">
+          <div class="flex items-center justify-between mb-3.5">
+            <h2 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+              <span
+                class="w-6 h-6 rounded-lg bg-accent/15 text-accent flex items-center justify-center text-xs font-mono font-bold">1</span>
+              Informasi Produk &amp; Modal
+            </h2>
+            <button type="button" onclick="saveCurrentMenu()"
+              class="text-[11px] px-2.5 py-1 rounded-lg bg-surface border border-borderline hover:border-accent text-accent font-semibold flex items-center gap-1 transition">
+              <i data-lucide="save" class="w-3.5 h-3.5"></i>
+              <span>Simpan Menu</span>
+            </button>
+          </div>
+
+          <div class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-medium text-zinc-400 mb-1">Nama Menu / Produk</label>
+              <input type="text" id="productName" value="Terang Bulan Coklat" placeholder="Contoh: Terang Bulan Coklat"
+                class="w-full bg-surface border border-borderline focus:border-accent rounded-xl px-3.5 py-2.5 text-sm font-medium text-white outline-none transition" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-medium text-zinc-400 mb-1">HPP / Modal Produksi</label>
+                <div class="relative">
+                  <span class="absolute left-3 top-2.5 text-xs font-mono text-zinc-500">Rp</span>
+                  <input type="number" id="hppTotal" value="9000" min="0" step="500"
+                    class="w-full bg-surface border border-borderline focus:border-accent rounded-xl pl-9 pr-3 py-2 text-sm font-mono font-bold text-white outline-none transition" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-zinc-400 mb-1">Harga Jual Offline / Target Bersih</label>
+                <div class="relative">
+                  <span class="absolute left-3 top-2.5 text-xs font-mono text-zinc-500">Rp</span>
+                  <input type="number" id="offlinePrice" value="14000" min="0" step="500"
+                    class="w-full bg-surface border border-borderline focus:border-accent rounded-xl pl-9 pr-3 py-2 text-sm font-mono font-bold text-white outline-none transition" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Qty per pesanan -->
+            <div
+              class="p-3 rounded-xl bg-surface/80 border border-borderline flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-semibold text-zinc-200 block">Jumlah Item per Pesanan</span>
+                <span class="text-[11px] text-zinc-400">Cek syarat min. belanja voucher (30rb/40rb/100rb)</span>
+              </div>
+              <div class="flex items-center gap-1.5" id="qtySelector">
+                <button type="button" data-qty="1"
+                  class="qty-btn px-2.5 py-1.5 rounded-lg text-xs font-mono font-bold bg-accent text-black">1x</button>
+                <button type="button" data-qty="2"
+                  class="qty-btn px-2.5 py-1.5 rounded-lg text-xs font-mono font-bold bg-card border border-borderline text-zinc-300 hover:border-accent">2x</button>
+                <button type="button" data-qty="3"
+                  class="qty-btn px-2.5 py-1.5 rounded-lg text-xs font-mono font-bold bg-card border border-borderline text-zinc-300 hover:border-accent">3x</button>
+                <button type="button" data-qty="5"
+                  class="qty-btn px-2.5 py-1.5 rounded-lg text-xs font-mono font-bold bg-card border border-borderline text-zinc-300 hover:border-accent">5x</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Mode Kalkulasi & Pembulatan -->
+        <section class="bg-card border border-borderline rounded-2xl p-4 sm:p-5 shadow-xl">
+          <div class="flex items-center justify-between mb-3.5">
+            <h2 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+              <span
+                class="w-6 h-6 rounded-lg bg-accent/15 text-accent flex items-center justify-center text-xs font-mono font-bold">2</span>
+              Mode Kalkulasi &amp; Harga App
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
+            <button type="button" id="tab-mode-manual"
+              class="p-3 rounded-xl border-2 border-accent bg-accent/10 text-left transition">
+              <div class="flex items-center gap-2 text-xs font-bold text-accent">
+                <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+                <span>Mode 1: Harga Manual</span>
+              </div>
+              <p class="text-[11px] text-zinc-300 mt-1 leading-snug">Cek uang bersih &amp; profit dari harga menu di App
+              </p>
+            </button>
+            <button type="button" id="tab-mode-optimal"
+              class="p-3 rounded-xl border border-borderline bg-surface hover:border-zinc-600 text-left transition">
+              <div class="flex items-center gap-2 text-xs font-bold text-zinc-200">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                <span>Mode 2: Cari Harga Optimal</span>
+              </div>
+              <p class="text-[11px] text-zinc-400 mt-1 leading-snug">Hitung harga jual App otomatis sesuai target bersih
+              </p>
+            </button>
+          </div>
+
+          <!-- Panel Mode Manual -->
+          <div id="panel-mode-manual" class="space-y-3">
+            <div>
+              <label id="orderTotalLabel" class="block text-xs font-medium text-zinc-400 mb-1">Harga Menu Normal di ShopeeFood (per 1x
+                item)</label>
+              <div class="relative">
+                <span class="absolute left-3 top-2.5 text-xs font-mono text-zinc-500">Rp</span>
+                <input type="number" id="orderTotal" value="26500" min="0" step="500"
+                  class="w-full bg-surface border border-borderline focus:border-accent rounded-xl pl-9 pr-3 py-2 text-sm font-mono font-bold text-white outline-none transition" />
+              </div>
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                <button type="button"
+                  class="chip text-[11px] px-2.5 py-1 rounded-lg bg-surface border border-borderline text-zinc-300 hover:border-accent"
+                  data-amount="14000">14rb</button>
+                <button type="button"
+                  class="chip text-[11px] px-2.5 py-1 rounded-lg bg-surface border border-accent text-accent font-bold"
+                  data-amount="26500">26.5rb</button>
+                <button type="button"
+                  class="chip text-[11px] px-2.5 py-1 rounded-lg bg-surface border border-borderline text-zinc-300 hover:border-accent"
+                  data-amount="35500">35.5rb</button>
+                <button type="button"
+                  class="chip text-[11px] px-2.5 py-1 rounded-lg bg-surface border border-borderline text-zinc-300 hover:border-accent"
+                  data-amount="45000">45rb</button>
+                <button type="button"
+                  class="chip text-[11px] px-2.5 py-1 rounded-lg bg-surface border border-borderline text-zinc-300 hover:border-accent"
+                  data-amount="60000">60rb</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel Mode Optimal -->
+          <div id="panel-mode-optimal" class="hidden space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-medium text-zinc-400 mb-1">Target Uang Bersih / Porsi</label>
+                <div class="relative">
+                  <span class="absolute left-3 top-2.5 text-xs font-mono text-zinc-500">Rp</span>
+                  <input type="number" id="targetSettlement" value="14000" min="0" step="500"
+                    class="w-full bg-surface border border-borderline focus:border-accent rounded-xl pl-9 pr-3 py-2 text-sm font-mono font-bold text-white outline-none transition" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-zinc-400 mb-1">Pembulatan Harga App</label>
+                <select id="priceRounding"
+                  class="w-full bg-surface border border-borderline focus:border-accent rounded-xl px-3 py-2 text-sm font-medium text-white outline-none">
+                  <option value="500" selected>Kelipatan Rp 500</option>
+                  <option value="1000">Kelipatan Rp 1.000</option>
+                  <option value="100">Kelipatan Rp 100</option>
+                  <option value="none">Tanpa Pembulatan</option>
+                </select>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-accent/10 border border-accent/30 flex items-center justify-between gap-2">
+              <span class="text-xs text-zinc-200">Rekomendasi Harga Jual di App:</span>
+              <strong id="optimalPriceResult" class="text-sm font-mono font-extrabold text-accent">Rp 0</strong>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Komisi, PPN & Paket Tambahan -->
+        <section class="bg-card border border-borderline rounded-2xl p-4 sm:p-5 shadow-xl space-y-3.5">
+          <h2 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+            <span
+              class="w-6 h-6 rounded-lg bg-accent/15 text-accent flex items-center justify-center text-xs font-mono font-bold">3</span>
+            <span id="commSectionTitle">Komisi, PPN &amp; Paket Tambahan</span>
+          </h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label id="baseCommLabel" class="block text-xs font-medium text-zinc-400 mb-1">Komisi Dasar
+                ShopeeFood</label>
+              <div class="relative">
+                <input type="number" id="baseCommission" value="20" min="0" max="60" step="0.5"
+                  class="w-full bg-surface border border-borderline focus:border-accent rounded-xl px-3 pr-8 py-2 text-sm font-mono font-bold text-white outline-none" />
+                <span class="absolute right-3 top-2.5 text-xs font-mono text-zinc-500">%</span>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-zinc-400 mb-1">Biaya Tetap per Order</label>
+              <div class="relative">
+                <span class="absolute left-3 top-2.5 text-xs font-mono text-zinc-500">Rp</span>
+                <input type="number" id="fixedFee" value="0" min="0" step="500"
+                  class="w-full bg-surface border border-borderline focus:border-accent rounded-xl pl-9 pr-3 py-2 text-sm font-mono font-bold text-white outline-none" />
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-surface/80 border border-borderline">
+            <label class="flex items-center gap-2 cursor-pointer text-xs font-semibold text-zinc-200">
+              <input type="checkbox" id="ppnEnabled" checked class="accent-yellow-400 w-4 h-4" />
+              <span>Hitung PPN Jasa Aplikasi</span>
+            </label>
+            <div class="flex items-center gap-1.5">
+              <input type="number" id="ppnPercent" value="11" min="0" max="20" step="0.5"
+                class="w-16 bg-card border border-borderline rounded-lg px-2 py-1 text-xs font-mono font-bold text-white text-center outline-none" />
+              <span class="text-xs text-zinc-400 font-mono">%</span>
+            </div>
+          </div>
+
+          <!-- ShopeeFood Add-ons -->
+          <div id="sfAddonBox">
+            <label class="block text-xs font-medium text-zinc-400 mb-1.5">Paket Tambahan ShopeeFood (Opsional)</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label class="cursor-pointer">
+                <input type="radio" name="addon" value="loyalitas" checked class="sr-only peer" />
+                <div
+                  class="p-3 rounded-xl border border-borderline bg-surface peer-checked:border-accent peer-checked:bg-accent/10 transition h-full">
+                  <div class="text-xs font-bold text-white">Iklan Loyalitas</div>
+                  <div class="text-[11px] text-zinc-400 mt-0.5">Komisi: <strong class="text-accent">Existing
+                      (+0%)</strong></div>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="addon" value="andalan" class="sr-only peer" />
+                <div
+                  class="p-3 rounded-xl border border-borderline bg-surface peer-checked:border-accent peer-checked:bg-accent/10 transition h-full">
+                  <div class="text-xs font-bold text-white">Iklan Andalan</div>
+                  <div class="text-[11px] text-zinc-400 mt-0.5">Komisi: <strong class="text-shopeefood">+2.78%</strong>
+                  </div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- GrabFood Program Selector (Multi-select checkboxes) -->
+          <div id="grabProgramBox" class="hidden space-y-2">
+            <label class="block text-xs font-medium text-zinc-400">Program Paket GrabFood (Bisa pilih 1 atau
+              keduanya)</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label class="cursor-pointer">
+                <input type="checkbox" id="chkGrabReguler" checked class="sr-only peer" />
+                <div
+                  class="p-3 rounded-xl border border-borderline bg-surface peer-checked:border-grabfood peer-checked:bg-grabfood/10 transition h-full">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-white">Komisi Dasar GrabFood</span>
+                    <span
+                      class="text-[10px] px-1.5 py-0.5 rounded bg-card border border-borderline text-zinc-300">Reguler</span>
+                  </div>
+                  <div class="text-[11px] text-zinc-400 mt-0.5">Pakai % Komisi Dasar di atas</div>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="checkbox" id="chkGrabBooster" checked class="sr-only peer" />
+                <div
+                  class="p-3 rounded-xl border border-borderline bg-surface peer-checked:border-grabfood peer-checked:bg-grabfood/10 transition h-full">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-white">Diskon Puas - Booster</span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-grabfood/20 text-grabfood font-bold">+38%</span>
+                  </div>
+                  <div class="text-[11px] text-zinc-400 mt-0.5">Biaya Program: <strong
+                      class="text-grabfood">38%</strong></div>
+                </div>
+              </label>
+            </div>
+            <p class="text-[11px] text-zinc-400">Centang salah satu jika 38% menggantikan komisi dasar, atau centang
+              keduanya jika dikenakan bersamaan.</p>
+          </div>
+
+          <!-- GoFood Add-on (Iklan GoFood Opsional) -->
+          <div id="gofoodAddonBox" class="hidden space-y-2">
+            <label class="block text-xs font-medium text-zinc-400">Iklan GoFood (Opsional)</label>
+            <div class="grid grid-cols-[1fr_100px] gap-2 items-center p-3 rounded-xl border border-borderline bg-surface">
+              <label class="flex items-center gap-2 cursor-pointer text-xs text-zinc-200">
+                <input type="checkbox" id="chkGoFoodAds" class="accent-green-500 w-4 h-4 shrink-0" />
+                <span>Tambah Iklan GoFood <small class="text-zinc-400">(per order)</small></span>
+              </label>
+              <div class="relative">
+                <span class="absolute left-2 top-1.5 text-[11px] font-mono text-zinc-400">Rp</span>
+                <input type="number" id="gofoodAdsFee" value="2000" min="0" step="500" disabled
+                  class="w-full bg-card border border-borderline rounded-lg pl-7 pr-2 py-1.5 text-xs font-mono font-bold text-white disabled:opacity-40 outline-none" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Promo Diskon Menu & Voucher Exclusive -->
+        <section class="bg-card border border-borderline rounded-2xl p-4 sm:p-5 shadow-xl space-y-3.5">
+          <h2 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+            <span
+              class="w-6 h-6 rounded-lg bg-shopeefood/20 text-shopeefood flex items-center justify-center text-xs font-mono font-bold">4</span>
+            <span id="promoSectionTitle">Promo Menu &amp; Voucher Exclusive</span>
+          </h2>
+
+          <!-- Multi-select Promo Diskon Menu -->
+          <div class="p-3.5 rounded-xl bg-surface/90 border border-borderline space-y-2.5">
+            <label class="block text-xs font-bold text-zinc-200">Promo Diskon Menu (Bisa pilih 1 atau lebih)</label>
+
+            <!-- ShopeeFood Menu Promos -->
+            <div id="sfMenuPromoRows" class="space-y-2.5">
+              <div class="grid grid-cols-[1fr_84px] gap-2 items-center">
+                <label class="flex items-center gap-2 cursor-pointer text-xs text-zinc-200">
+                  <input type="checkbox" id="chkFlashSale" class="accent-yellow-400 w-4 h-4 shrink-0" />
+                  <span>Flash Sale <small class="text-zinc-400">(min. 25%)</small></span>
+                </label>
+                <div class="relative">
+                  <input type="number" id="pctFlashSale" value="25" min="0" max="90" step="1" disabled
+                    class="w-full bg-card border border-borderline rounded-lg px-2 pr-6 py-1.5 text-xs font-mono font-bold text-white disabled:opacity-40 outline-none" />
+                  <span class="absolute right-2 top-1.5 text-[11px] font-mono text-zinc-400">%</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-[1fr_84px] gap-2 items-center">
+                <label class="flex items-center gap-2 cursor-pointer text-xs text-zinc-200">
+                  <input type="checkbox" id="chkDeals" class="accent-yellow-400 w-4 h-4 shrink-0" />
+                  <span>ShopeeFood Deals <small class="text-zinc-400">(min. 35%)</small></span>
+                </label>
+                <div class="relative">
+                  <input type="number" id="pctDeals" value="35" min="0" max="90" step="1" disabled
+                    class="w-full bg-card border border-borderline rounded-lg px-2 pr-6 py-1.5 text-xs font-mono font-bold text-white disabled:opacity-40 outline-none" />
+                  <span class="absolute right-2 top-1.5 text-[11px] font-mono text-zinc-400">%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- GrabFood Menu Promos -->
+            <div id="grabMenuPromoRows" class="hidden space-y-2.5">
+              <div class="grid grid-cols-[1fr_84px] gap-2 items-center">
+                <label class="flex items-center gap-2 cursor-pointer text-xs text-zinc-200">
+                  <input type="checkbox" id="chkGrabSuperDeals" checked class="accent-emerald-400 w-4 h-4 shrink-0" />
+                  <span>Super Deals Makan Malam <small class="text-zinc-400">(30%, 17-21)</small></span>
+                </label>
+                <div class="relative">
+                  <input type="number" id="pctGrabSuperDeals" value="30" min="0" max="90" step="1"
+                    class="w-full bg-card border border-borderline rounded-lg px-2 pr-6 py-1.5 text-xs font-mono font-bold text-white disabled:opacity-40 outline-none" />
+                  <span class="absolute right-2 top-1.5 text-[11px] font-mono text-zinc-400">%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- GoFood Maksimal PRO & Menu Murah -->
+            <div id="gofoodMenuPromoRows" class="hidden space-y-3">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-semibold text-zinc-400">Tingkat Maksimal PRO:</span>
+                  <div class="inline-flex rounded-lg bg-card border border-borderline p-0.5">
+                    <button type="button" id="btnGoFoodTierGold" onclick="setGoFoodTier('gold')"
+                      class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-gofood text-white transition">
+                      Gold (10–45%)
+                    </button>
+                    <button type="button" id="btnGoFoodTierSilver" onclick="setGoFoodTier('silver')"
+                      class="px-2.5 py-1 rounded-md text-[11px] font-semibold text-zinc-300 hover:text-white transition">
+                      Silver (10–30%)
+                    </button>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-[1fr_84px] gap-2 items-center">
+                  <label class="flex items-center gap-2 cursor-pointer text-xs text-zinc-200">
+                    <input type="checkbox" id="chkGoFoodMaksimalPro" checked class="accent-red-500 w-4 h-4 shrink-0" />
+                    <span id="gofoodProLabel">Maksimal PRO Gold <small class="text-zinc-400">(10–45%, subsidi Gojek 25%)</small></span>
+                  </label>
+                  <div class="relative">
+                    <input type="number" id="pctGoFoodMaksimalPro" value="45" min="10" max="45" step="1"
+                      class="w-full bg-card border border-borderline rounded-lg px-2 pr-6 py-1.5 text-xs font-mono font-bold text-white disabled:opacity-40 outline-none" />
+                    <span class="absolute right-2 top-1.5 text-[11px] font-mono text-zinc-400">%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-2.5 rounded-xl bg-card border border-gofood/40 space-y-2">
+                <div class="grid grid-cols-[1fr_115px] gap-2 items-center">
+                  <label class="flex items-center gap-2 cursor-pointer text-xs text-zinc-200 font-semibold">
+                    <input type="checkbox" id="chkGoFoodMenuMurah" class="accent-red-500 w-4 h-4 shrink-0" />
+                    <span>Menu Murah <small class="text-gofood">(Terima Bersih)</small></span>
+                  </label>
+                  <div class="relative">
+                    <span class="absolute left-2 top-1.5 text-[11px] font-mono text-zinc-400">Rp</span>
+                    <input type="number" id="gofoodMenuMurahNet" value="19800" min="0" step="100" disabled
+                      class="w-full bg-surface border border-borderline rounded-lg pl-7 pr-2 py-1.5 text-xs font-mono font-bold text-white disabled:opacity-40 outline-none" />
+                  </div>
+                </div>
+                <p class="text-[11px] text-zinc-400 leading-snug">
+                  Harga terima bersih sudah dipotong biaya layanan (~10%), <strong class="text-zinc-200">tidak dipotong lagi</strong> &amp; tidak kena diskon lain (Maksimal PRO nonaktif untuk item ini).
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-[1fr_84px] gap-2 items-center">
+              <label class="flex items-center gap-2 cursor-pointer text-xs text-zinc-200">
+                <input type="checkbox" id="chkCustomPromo" class="accent-yellow-400 w-4 h-4 shrink-0" />
+                <span>Diskon Menu Custom</span>
+              </label>
+              <div class="relative">
+                <input type="number" id="pctCustomPromo" value="10" min="0" max="90" step="1" disabled
+                  class="w-full bg-card border border-borderline rounded-lg px-2 pr-6 py-1.5 text-xs font-mono font-bold text-white disabled:opacity-40 outline-none" />
+                <span class="absolute right-2 top-1.5 text-[11px] font-mono text-zinc-400">%</span>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-borderline flex items-center justify-between text-xs">
+              <span class="text-zinc-400">Subtotal Setelah Diskon Menu:</span>
+              <strong id="effectivePriceText" class="font-mono text-accent">Rp 26.500</strong>
+            </div>
+            <p id="menuPromoHint" class="text-[11px] text-zinc-400 leading-snug"></p>
+          </div>
+
+          <!-- ShopeeFood Exclusive Options -->
+          <div id="sfExclusiveOptions" class="space-y-3">
+            <div>
+              <label class="block text-xs font-medium text-zinc-400 mb-1">Skenario Rentang Voucher Exclusive</label>
+              <select id="scenarioMode"
+                class="w-full bg-surface border border-borderline focus:border-accent rounded-xl px-3 py-2 text-xs font-semibold text-white outline-none">
+                <option value="max" selected>Konservatif (Maksimal Beban Merchant)</option>
+                <option value="avg">Moderat (Nilai Tengah Rentang)</option>
+                <option value="min">Optimis (Minimal Beban Merchant)</option>
+              </select>
+            </div>
+
+            <div class="space-y-2 pt-1">
+              <label class="flex items-start gap-2.5 cursor-pointer text-xs">
+                <input type="checkbox" id="isPeakDay" class="mt-0.5 accent-yellow-400 w-4 h-4 shrink-0" />
+                <div>
+                  <strong class="text-zinc-200 block">Mode Spesial Peak Days</strong>
+                  <span class="text-[11px] text-zinc-400">Tanggal Kembar &amp; Promo Gajian (Premium &amp;
+                    Premium+)</span>
+                </div>
+              </label>
+              <label class="flex items-start gap-2.5 cursor-pointer text-xs">
+                <input type="checkbox" id="useFreeShipping" checked class="mt-0.5 accent-yellow-400 w-4 h-4 shrink-0" />
+                <div>
+                  <strong class="text-zinc-200 block">Hitung Subsidi Voucher Gratis Ongkir</strong>
+                  <span class="text-[11px] text-zinc-400">Jika paket mendukung &amp; min. belanja terpenuhi</span>
+                </div>
+              </label>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- PANEL KANAN: HASIL & ANALISIS (7 Kolom) -->
+      <div class="lg:col-span-7 space-y-5 min-w-0">
+
+        <!-- Margin Health Banner -->
+        <div id="marginHealthBanner" class="rounded-2xl p-4 border flex items-center justify-between gap-3 flex-wrap">
+          <div class="flex items-center gap-3 min-w-0">
+            <div id="healthIconWrap" class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0">
+              <i data-lucide="shield-check" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0">
+              <h3 id="healthTitle" class="text-sm font-extrabold">Status Margin</h3>
+              <p id="healthDesc" class="text-xs opacity-90"></p>
+            </div>
+          </div>
+          <select id="packageSelect" aria-label="Pilih Paket Exclusive"
+            class="bg-surface border border-borderline focus:border-accent rounded-xl px-3 py-2 text-xs font-bold text-white outline-none max-w-full"></select>
+        </div>
+
+        <!-- KPI Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+          <div class="bg-card border border-borderline rounded-2xl p-4">
+            <span class="text-[11px] font-semibold text-zinc-400 block">Subtotal Pesanan</span>
+            <strong id="kpiGrossOrder" class="text-lg font-mono font-extrabold text-white block mt-1">Rp 0</strong>
+            <span id="kpiOrderMeta" class="text-[11px] text-zinc-400 block mt-0.5">-</span>
+          </div>
+          <div class="bg-card border border-borderline rounded-2xl p-4">
+            <span class="text-[11px] font-semibold text-zinc-400 block">Subsidi Voucher Merchant</span>
+            <strong id="kpiMerchantSubsidy" class="text-lg font-mono font-extrabold text-red-400 block mt-1">Rp
+              0</strong>
+            <span id="kpiSubsidyShare" class="text-[11px] text-zinc-400 block mt-0.5">-</span>
+          </div>
+          <div class="bg-card border border-borderline rounded-2xl p-4">
+            <span class="text-[11px] font-semibold text-zinc-400 block">Komisi + PPN + Biaya</span>
+            <strong id="kpiCommission" class="text-lg font-mono font-extrabold text-amber-400 block mt-1">Rp 0</strong>
+            <span id="kpiCommissionRate" class="text-[11px] text-zinc-400 block mt-0.5">-</span>
+          </div>
+          <div class="bg-emerald-950/40 border border-emerald-500/40 rounded-2xl p-4">
+            <span class="text-[11px] font-semibold text-emerald-300 block">Net Payout (Diterima)</span>
+            <strong id="kpiNetPayout" class="text-lg font-mono font-extrabold text-emerald-400 block mt-1">Rp 0</strong>
+            <span id="kpiProfit" class="text-[11px] font-semibold block mt-0.5">-</span>
+          </div>
+        </div>
+
+        <!-- Waterfall Arus Dana -->
+        <section class="bg-card border border-borderline rounded-2xl p-4 sm:p-5 shadow-xl">
+          <div class="flex items-center justify-between gap-2 mb-3 flex-wrap">
+            <h3 class="text-sm font-bold text-white">Rincian Arus Dana Per Transaksi</h3>
+            <span id="selectedPkgSubtitle" class="text-[11px] text-zinc-400"></span>
+          </div>
+          <dl id="breakdownList" class="space-y-2 text-xs sm:text-sm"></dl>
+        </section>
+
+        <!-- Daftar Voucher Paket Terpilih -->
+        <section class="bg-card border border-borderline rounded-2xl p-4 sm:p-5 shadow-xl">
+          <div class="flex items-center justify-between gap-2 mb-3 flex-wrap">
+            <h3 class="text-sm font-bold text-white">Daftar Jenis Voucher di Paket Ini</h3>
+            <span id="pkgVoucherCount"
+              class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-surface border border-borderline text-accent">0
+              Voucher</span>
+          </div>
+          <div id="voucherList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          <p id="peakNote" class="text-[11px] text-zinc-400 italic mt-3 hidden">
+            *Peak Days: Kampanye Tanggal Kembar dan Promo Gajian (dapat berubah sewaktu-waktu).
+          </p>
+        </section>
+      </div>
+    </div>
+
+    <!-- PERBANDINGAN LINTAS 3 PLATFORM -->
+    <section id="cross-platform-section" class="bg-card border border-borderline rounded-2xl p-4 sm:p-5 shadow-xl space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-white flex items-center gap-2">
+            <i data-lucide="layers" class="w-4 h-4 text-accent"></i>
+            <span>Perbandingan Lintas 3 Platform (ShopeeFood vs GrabFood vs GoFood)</span>
+          </h2>
+          <p class="text-xs text-zinc-400 mt-0.5">
+            Bandingkan Net Payout, Profit, &amp; Rekomendasi Harga Optimal secara bersamaan. Klik baris/kartu untuk pindah ke tab platform.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 bg-surface border border-borderline rounded-xl p-1">
+          <button type="button" id="btnCrossModeCurrent"
+            class="px-3 py-1.5 rounded-lg text-xs font-bold bg-accent text-black transition">
+            Harga App Saat Ini
+          </button>
+          <button type="button" id="btnCrossModeOptimal"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold text-zinc-300 hover:text-white transition">
+            Harga Optimal Target
+          </button>
+        </div>
+      </div>
+
+      <div id="crossPlatformCards" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-borderline text-zinc-400 uppercase text-[11px]">
+              <th class="py-2.5 px-3">Platform &amp; Skema</th>
+              <th class="py-2.5 px-3">Harga App</th>
+              <th class="py-2.5 px-3">Diskon &amp; Subsidi</th>
+              <th class="py-2.5 px-3">Komisi + PPN + Biaya</th>
+              <th class="py-2.5 px-3">Net Payout / Order</th>
+              <th class="py-2.5 px-3">Net / Porsi</th>
+              <th class="py-2.5 px-3">Est. Profit</th>
+              <th class="py-2.5 px-3">Harga Optimal (≥ Target)</th>
+            </tr>
+          </thead>
+          <tbody id="crossPlatformTableBody" class="divide-y divide-borderline/60 font-mono"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- VISUALISASI GRAFIK MARGIN & SENSITIVITAS -->
+    <section id="charts-section" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="bg-card border border-borderline rounded-2xl p-4 sm:p-5 shadow-xl space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+              <i data-lucide="bar-chart-3" class="w-4 h-4 text-accent"></i>
+              <span>Komposisi Arus Dana 3 Platform</span>
+            </h2>
+            <p class="text-[11px] text-zinc-400 mt-0.5">Perbandingan Net Payout, Komisi+PPN, dan Subsidi/Diskon per order</p>
+          </div>
+        </div>
+        <div class="relative h-64 sm:h-72 w-full">
+          <canvas id="crossPlatformChart"></canvas>
+        </div>
+      </div>
+
+      <div class="bg-card border border-borderline rounded-2xl p-4 sm:p-5 shadow-xl space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+              <i data-lucide="line-chart" class="w-4 h-4 text-accent"></i>
+              <span>Sensitivitas Markup vs Harga Offline</span>
+            </h2>
+            <p class="text-[11px] text-zinc-400 mt-0.5">Net Payout / porsi pada markup 0%–200% dibanding target Harga Offline</p>
+          </div>
+        </div>
+        <div class="relative h-64 sm:h-72 w-full">
+          <canvas id="markupSensitivityChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIMULASI MARKUP HARGA (ANTI BONCOS) -->
+    <section id="markup-heading" class="bg-card border border-borderline rounded-2xl p-4 sm:p-5 shadow-xl space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-white flex items-center gap-2">
+            <i data-lucide="trending-up" class="w-4 h-4 text-accent"></i>
+            <span>Simulasi Markup Harga (Anti Boncos)</span>
+          </h2>
+          <p class="text-xs text-zinc-400 mt-0.5">
+            Patokan dari <strong class="text-zinc-200">Harga Offline</strong> (per 1x item) agar uang bersih (Net
+            Payout) tidak di bawah harga offline.
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <label for="customMarkupPct" class="text-xs font-medium text-zinc-400 whitespace-nowrap">Markup
+            Custom:</label>
+          <div class="relative w-24">
+            <input type="number" id="customMarkupPct" value="180" min="0" max="500" step="5"
+              class="w-full bg-surface border border-borderline focus:border-accent rounded-xl px-2.5 pr-6 py-1.5 text-xs font-mono font-bold text-white outline-none" />
+            <span class="absolute right-2.5 top-1.5 text-xs font-mono text-zinc-400">%</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="markupSummaryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-borderline text-zinc-400 uppercase text-[11px]">
+              <th class="py-2.5 px-3">Markup</th>
+              <th class="py-2.5 px-3">Harga Normal App</th>
+              <th class="py-2.5 px-3">Setelah Diskon Menu</th>
+              <th class="py-2.5 px-3">Subsidi Voucher</th>
+              <th class="py-2.5 px-3">Komisi + PPN</th>
+              <th class="py-2.5 px-3">Net Payout / Porsi</th>
+              <th class="py-2.5 px-3">Selisih vs Offline</th>
+              <th class="py-2.5 px-3">Status</th>
+            </tr>
+          </thead>
+          <tbody id="markupTableBody" class="divide-y divide-borderline/60 font-mono"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PERBANDINGAN SELURUH 8 PAKET EXCLUSIVE -->
+    <section class="bg-card border border-borderline rounded-2xl p-4 sm:p-5 shadow-xl space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-white">Perbandingan Seluruh 8 Paket Exclusive ShopeeFood</h2>
+          <p class="text-xs text-zinc-400 mt-0.5">Klik baris mana saja untuk melihat detail paket tersebut</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5" role="group">
+          <button type="button" data-filter="all"
+            class="filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-accent text-black">Semua (8)</button>
+          <button type="button" data-filter="no-ongkir"
+            class="filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-surface border border-borderline text-zinc-300">Tanpa
+            Gratis Ongkir (4)</button>
+          <button type="button" data-filter="ongkir"
+            class="filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-surface border border-borderline text-zinc-300">Dengan
+            Gratis Ongkir (4)</button>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-borderline text-zinc-400 uppercase text-[11px]">
+              <th class="py-2.5 px-3">Nama Paket</th>
+              <th class="py-2.5 px-3">Subsidi</th>
+              <th class="py-2.5 px-3">Voucher Aktif</th>
+              <th class="py-2.5 px-3">Subsidi Makanan</th>
+              <th class="py-2.5 px-3">Subsidi Ongkir</th>
+              <th class="py-2.5 px-3">Komisi + PPN</th>
+              <th class="py-2.5 px-3">Net Payout</th>
+              <th class="py-2.5 px-3">Est. Profit</th>
+            </tr>
+          </thead>
+          <tbody id="compareTableBody" class="divide-y divide-borderline/60 font-mono"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Menu Tersimpan -->
+  <div id="savedModal"
+    class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-card border border-borderline rounded-2xl w-full max-w-lg max-h-[85vh] flex flex-col shadow-2xl">
+      <div class="p-4 border-b border-borderline flex items-center justify-between">
+        <h3 class="text-sm font-bold text-white">Menu Tersimpan</h3>
+        <button type="button" onclick="closeSavedMenusModal()" class="text-zinc-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="savedMenusList" class="p-4 overflow-y-auto space-y-2.5 flex-1"></div>
+    </div>
+  </div>
+
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8 text-center text-xs text-zinc-500">
+    MerchantCalc Pro &bull; Kalkulator ShopeeFood (8 Paket Exclusive), GrabFood (Booster 38% &amp; Super Deals), &amp; GoFood (Maksimal PRO Gold &amp; Menu Murah).
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
