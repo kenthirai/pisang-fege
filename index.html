@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pisang FeGe - Katalog & Pemesanan Resmi</title>
+    <meta name="description" content="Pisang FeGe Gresik — untuk rasa yang sulit dilupakan. Pesan online menu pisang crispy lumer favoritmu (Original, Gula Palm, Keju, Coklat, Tiramisu, Cappucino, Greentea & Mix 2 Rasa) untuk ambil sendiri di Teras Giri, Jl. Sunan Giri No. 82 Kebomas, Gresik. Buka 14.00 - 22.00 WIB.">
+    <meta name="keywords" content="Pisang FeGe, Pisang Crispy Gresik, Pisang Goreng Crispy Kebomas, Teras Giri Gresik, Jajanan Gresik, Pisang Lumer Gresik">
+    <meta name="author" content="Pisang FeGe">
+    <meta name="theme-color" content="#FACC15">
+
+    <!-- Favicon & Open Graph / Social Media Preview -->
+    <link rel="icon" type="image/png" href="fege.png">
+    <link rel="apple-touch-icon" href="fege.png">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Pisang FeGe - Katalog & Pemesanan Resmi">
+    <meta property="og:description" content="Pisang FeGe Gresik — untuk rasa yang sulit dilupakan. Pesan online tanpa antre untuk ambil sendiri di Teras Giri (Jl. Sunan Giri No. 82 Kebomas, Gresik). Buka 14.00 - 22.00 WIB.">
+    <meta property="og:image" content="pisang-fege.png">
+    <meta property="og:locale" content="id_ID">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Pisang FeGe - Katalog & Pemesanan Resmi">
+    <meta name="twitter:description" content="Pisang FeGe Gresik — untuk rasa yang sulit dilupakan. Pesan online untuk ambil sendiri di Teras Giri, Jl. Sunan Giri No. 82 Kebomas, Gresik.">
+    <meta name="twitter:image" content="pisang-fege.png">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Fredoka -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Fredoka"', 'sans-serif'],
+                    },
+                    colors: {
+                        fege: {
+                            yellow: '#FACC15', // Kuning cerah dominan
+                            amber: '#EAB308',  // Kuning hangat untuk hover/aksen
+                            light: '#FEF9C3',  // Kuning lembut untuk background card
+                            black: '#121212',  // Hitam pekat untuk kontras tinggi
+                            dark: '#1F1F1F',
+                        }
+                    },
+                    boxShadow: {
+                        'brutal': '4px 4px 0px 0px #121212',
+                        'brutal-lg': '6px 6px 0px 0px #121212',
+                        'brutal-sm': '2px 2px 0px 0px #121212',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Mencegah geser horizontal di semua perangkat */
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        /* Mengunci scroll saat preloader aktif */
+        body.is-loading {
+            overflow: hidden !important;
+            height: 100vh;
+        }
+        /* Menyembunyikan scrollbar pada tab kategori jika diperlukan */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="is-loading bg-fege-yellow text-fege-black font-sans antialiased selection:bg-fege-black selection:text-fege-yellow w-full overflow-x-hidden">
+
+    <!-- =====================================================================
+         PRELOADER SINGLE CIRCLE PERCENTAGE + LOGO FEGE.PNG
+         ===================================================================== -->
+    <div id="page-preloader" class="fixed inset-0 z-[9999] bg-fege-yellow flex flex-col items-center justify-center p-6 transition-all duration-700 ease-out">
+        <div class="relative flex flex-col items-center z-10">
+            <!-- Single Circle Progress Container -->
+            <div class="relative w-40 h-40 sm:w-44 sm:h-44 flex items-center justify-center">
+                <!-- SVG Circle Progress Tunggal -->
+                <svg class="w-full h-full -rotate-90 transform" viewBox="0 0 160 160">
+                    <!-- Track Lingkaran Dasar -->
+                    <circle
+                        cx="80"
+                        cy="80"
+                        r="68"
+                        stroke="#FEF9C3"
+                        stroke-width="12"
+                        fill="#FFFFFF"
+                    />
+                    <!-- Progress Bar Lingkaran -->
+                    <circle
+                        id="loader-circle-bar"
+                        cx="80"
+                        cy="80"
+                        r="68"
+                        stroke="#121212"
+                        stroke-width="12"
+                        stroke-linecap="round"
+                        fill="transparent"
+                        stroke-dasharray="427.2566"
+                        stroke-dashoffset="427.2566"
+                        class="transition-all duration-150 ease-out"
+                    />
+                </svg>
+
+                <!-- Logo fege.png di Tengah Lingkaran -->
+                <div class="absolute w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-fege-black border-4 border-fege-black overflow-hidden shadow-brutal flex items-center justify-center">
+                    <img id="loader-logo" src="fege.png" alt="Logo Pisang FeGe"
+                         onerror="this.onerror=null; this.src='https://placehold.co/200x200/121212/FACC15?text=FeGe';"
+                         class="w-full h-full object-cover">
+                </div>
+            </div>
+
+            <!-- Angka Persentase & Nama Brand -->
+            <div class="mt-5 text-center space-y-1.5">
+                <div class="inline-flex items-center justify-center bg-fege-black text-fege-yellow px-4 py-1 rounded-full border-2 border-fege-black shadow-brutal-sm">
+                    <span id="loader-percent-text" class="font-display text-xl sm:text-2xl font-bold tracking-wider">0%</span>
+                </div>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-fege-black tracking-tight pt-1">
+                    Pisang FeGe
+                </h2>
+                <p id="loader-status-text" class="text-xs sm:text-sm font-bold text-fege-black/80">
+                    Menyiapkan menu pisang crispy lumer...
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         KONTEN UTAMA WEBSITE (MUNCUL SEUTUHNYA SETELAH LOADER 100%)
+         ===================================================================== -->
+    <div id="main-app-wrapper" class="opacity-0 transition-opacity duration-700 pb-28">
+
+        <!-- NAVBAR / HEADER -->
+        <header class="sticky top-0 z-40 w-full bg-fege-yellow/95 backdrop-blur-md border-b-4 border-fege-black">
+            <div class="max-w-5xl mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-2">
+                <!-- Brand & Logo -->
+                <div onclick="switchPage('catalog')" class="flex items-center gap-2.5 sm:gap-3 min-w-0 cursor-pointer">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-fege-black border-2 border-fege-black overflow-hidden flex items-center justify-center shadow-brutal-sm shrink-0">
+                        <img id="store-logo" src="fege.png" alt="Logo Pisang FeGe" 
+                             onerror="this.onerror=null; this.src='https://placehold.co/150x150/121212/FACC15?text=FeGe';" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    <div class="min-w-0">
+                        <h1 id="header-store-name" class="font-display text-lg sm:text-2xl font-bold tracking-tight leading-none text-fege-black truncate">
+                            Pisang FeGe
+                        </h1>
+                        <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-bold bg-fege-black text-fege-yellow px-2 py-0.5 rounded-full mt-1 max-w-full">
+                            <span id="store-status-dot" class="w-2 h-2 rounded-full bg-green-400 animate-pulse shrink-0"></span>
+                            <span id="store-status-text" class="truncate">Buka 14.00 - 22.00 • Ambil di Toko</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Tombol Navigasi & Keranjang -->
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <button onclick="switchPage('catalog')" id="nav-tab-catalog" class="hidden bg-fege-black text-fege-yellow px-2.5 sm:px-3 py-2 rounded-xl font-bold text-xs sm:text-sm border-2 border-fege-black transition">
+                        <i class="fa-solid fa-arrow-left mr-1"></i> Menu
+                    </button>
+                    <button onclick="toggleCartDrawer()" class="relative shrink-0 bg-fege-black text-fege-yellow hover:bg-fege-dark active:translate-y-0.5 transition-all px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-1.5 sm:gap-2 border-2 border-fege-black shadow-brutal-sm">
+                        <i class="fa-solid fa-bag-shopping text-sm sm:text-base"></i>
+                        <span>Keranjang</span>
+                        <span id="nav-cart-count" class="bg-fege-yellow text-fege-black text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- JUDUL UTAMA DUA BARIS -->
+        <section class="max-w-5xl mx-auto px-3 sm:px-4 pt-5 sm:pt-6 text-center">
+            <h2 class="font-display text-3xl sm:text-5xl font-bold text-fege-black leading-tight tracking-tight">
+                Pisang Fege
+                <span class="block text-xl sm:text-2xl font-semibold text-fege-black/85 mt-0.5">
+                    Pisang Keju &amp; Piscok
+                </span>
+            </h2>
+        </section>
+
+        <!-- =====================================================================
+             HALAMAN 1: KATALOG & PEMESANAN MENU
+             ===================================================================== -->
+        <div id="page-catalog">
+            <!-- HERO SECTION & INFO LOKASI -->
+            <section class="max-w-5xl mx-auto px-3 sm:px-4 pt-5 sm:pt-6 pb-4">
+                <div class="bg-white border-4 border-fege-black rounded-3xl p-4 sm:p-8 shadow-brutal-lg relative overflow-hidden">
+                    <!-- Dekorasi Latar: Gambar Pisang -->
+                    <div class="absolute -right-4 -top-2 w-28 h-28 sm:w-40 sm:h-40 opacity-70 pointer-events-none transform rotate-12">
+                        <img src="pisang.webp" alt="Dekorasi Pisang" 
+                             onerror="this.onerror=null; this.outerHTML='<div class=\'text-6xl sm:text-7xl select-none\'>🍌</div>';" 
+                             class="w-full h-full object-contain">
+                    </div>
+
+                    <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6">
+                        <div class="space-y-3 min-w-0 flex-1">
+                            <div class="inline-block bg-fege-yellow border-2 border-fege-black px-3 py-1 rounded-xl text-[11px] sm:text-xs font-extrabold uppercase tracking-wider shadow-brutal-sm">
+                                🍌 untuk rasa yang sulit dilupakan
+                            </div>
+                            <h2 class="font-display text-2xl sm:text-4xl font-bold text-fege-black leading-tight break-words">
+                                Pesan Online, Langsung Ambil Tanpa Antre!
+                            </h2>
+                            <p class="text-xs sm:text-base text-gray-700 font-medium leading-relaxed">
+                                Pemesanan lewat web ini khusus untuk <strong class="text-fege-black underline decoration-fege-yellow decoration-4">Self Pick-Up (Ambil Sendiri di Toko)</strong>. Pembayaran praktis via QRIS, E-Wallet, atau Transfer BCA.
+                            </p>
+                            
+                            <!-- Info Alamat Toko & Jam Buka -->
+                            <div class="pt-1 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm font-semibold text-fege-black">
+                                <!-- Blok 1: Lokasi Pengambilan -->
+                                <div class="bg-fege-light p-3.5 rounded-2xl border-2 border-fege-black flex flex-col justify-between gap-2.5">
+                                    <div class="flex items-start gap-2.5">
+                                        <i class="fa-solid fa-location-dot text-red-600 text-base sm:text-lg mt-0.5 shrink-0"></i>
+                                        <div class="min-w-0 break-words">
+                                            <span class="block text-[10px] text-gray-600 uppercase font-extrabold tracking-wide">Lokasi Pengambilan</span>
+                                            <span id="display-address" class="block leading-snug mt-0.5">Jl. Sunan Giri No. 82, Kawisanyar, Kebomas, Gresik (Teras Giri)</span>
+                                        </div>
+                                    </div>
+                                    <a href="https://www.google.com/maps?q=-7.1691745,112.6362787" target="_blank" rel="noopener noreferrer" 
+                                       class="self-start inline-flex items-center gap-1.5 bg-fege-black text-fege-yellow px-3 py-1.5 rounded-xl text-[11px] font-bold hover:bg-fege-dark transition shadow-brutal-sm">
+                                        <i class="fa-solid fa-diamond-turn-right"></i> Buka Google Maps
+                                    </a>
+                                </div>
+
+                                <!-- Blok 2: Jam Operasional Toko -->
+                                <div class="bg-fege-light p-3.5 rounded-2xl border-2 border-fege-black flex flex-col justify-between gap-2.5">
+                                    <div class="flex items-start gap-2.5">
+                                        <i class="fa-regular fa-clock text-fege-black text-base sm:text-lg mt-0.5 shrink-0"></i>
+                                        <div class="min-w-0">
+                                            <span class="block text-[10px] text-gray-600 uppercase font-extrabold tracking-wide">Jam Operasional Toko</span>
+                                            <span id="display-hours" class="block font-display text-base sm:text-lg font-bold text-fege-black mt-0.5">14.00 - 22.00 WIB</span>
+                                            <span class="block text-[11px] text-gray-600 font-medium mt-0.5">Buka Setiap Hari</span>
+                                        </div>
+                                    </div>
+                                    <div id="hero-status-badge" class="self-start inline-flex items-center gap-1.5 bg-white border border-fege-black px-2.5 py-1 rounded-xl text-[11px] font-extrabold text-fege-black">
+                                        <span id="hero-status-dot" class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                                        <span id="hero-status-label">Siap Melayani Order</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pilihan Delivery Partner (GrabFood, GoFood, ShopeeFood) -->
+                        <div class="bg-fege-yellow border-2 border-fege-black rounded-2xl p-4 sm:p-5 w-full lg:w-72 shrink-0 shadow-brutal">
+                            <p class="text-xs font-extrabold uppercase tracking-wider text-fege-black mb-1 flex items-center gap-1.5">
+                                <i class="fa-solid fa-motorcycle"></i> Mau Diantar Kurir?
+                            </p>
+                            <p class="text-xs text-fege-black/80 font-medium mb-3">
+                                Pengiriman pesan-antar tersedia eksklusif melalui aplikasi berikut:
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2">
+                                <a href="https://food.grab.com" target="_blank" rel="noopener noreferrer" 
+                                   class="flex items-center justify-between bg-[#00B14F] text-white px-3.5 py-2.5 rounded-xl font-bold text-xs border-2 border-fege-black hover:opacity-95 transition shadow-brutal-sm">
+                                    <span>GrabFood</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </a>
+                                <a href="https://gofood.co.id/surabaya/restaurant/pisang-keju-fege-foodcourt-teras-giri-4d09dbb2-afb0-4adb-8af3-27907d819411" target="_blank" rel="noopener noreferrer" 
+                                   class="flex items-center justify-between bg-[#EE2737] text-white px-3.5 py-2.5 rounded-xl font-bold text-xs border-2 border-fege-black hover:opacity-95 transition shadow-brutal-sm">
+                                    <span>GoFood</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </a>
+                                <a href="https://spf.shopee.co.id/7VJ1OY4455" target="_blank" rel="noopener noreferrer" 
+                                   class="flex items-center justify-between bg-[#EE4D2D] text-white px-3.5 py-2.5 rounded-xl font-bold text-xs border-2 border-fege-black hover:opacity-95 transition shadow-brutal-sm">
+                                    <span>ShopeeFood</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FILTER & PENCARIAN MENU -->
+            <section class="max-w-5xl mx-auto px-3 sm:px-4 py-3 sm:py-4">
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                    <!-- Tab Kategori -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="filterCategory('all')" id="btn-cat-all" class="cat-btn active bg-fege-black text-fege-yellow px-3.5 sm:px-4 py-2 rounded-xl font-bold text-xs sm:text-sm border-2 border-fege-black transition">
+                            Semua Menu
+                        </button>
+                        <button onclick="filterCategory('utama')" id="btn-cat-utama" class="cat-btn bg-white text-fege-black hover:bg-fege-light px-3.5 sm:px-4 py-2 rounded-xl font-bold text-xs sm:text-sm border-2 border-fege-black transition">
+                            🍌 Menu Utama
+                        </button>
+                        <button onclick="filterCategory('spesial')" id="btn-cat-spesial" class="cat-btn bg-white text-fege-black hover:bg-fege-light px-3.5 sm:px-4 py-2 rounded-xl font-bold text-xs sm:text-sm border-2 border-fege-black transition">
+                            ✨ Mix 2 Rasa
+                        </button>
+                        <button onclick="filterCategory('bestseller')" id="btn-cat-bestseller" class="cat-btn bg-white text-fege-black hover:bg-fege-light px-3.5 sm:px-4 py-2 rounded-xl font-bold text-xs sm:text-sm border-2 border-fege-black transition">
+                            🔥 Terlaris
+                        </button>
+                    </div>
+
+                    <!-- Kolom Pencarian -->
+                    <div class="relative w-full sm:w-64">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500 text-xs"></i>
+                        <input type="text" id="search-input" oninput="renderMenu()" placeholder="Cari rasa favoritmu disini..." 
+                               class="w-full pl-9 pr-3.5 py-2 bg-white border-2 border-fege-black rounded-xl text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-fege-black">
+                    </div>
+                </div>
+            </section>
+
+            <!-- DAFTAR KATALOG MENU -->
+            <main class="max-w-5xl mx-auto px-3 sm:px-4 pt-2 pb-10">
+                <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                    <!-- Kartu menu di-render otomatis oleh JavaScript -->
+                </div>
+            </main>
+        </div>
+
+        <!-- =====================================================================
+             HALAMAN 2: TENTANG KAMI (TERINTEGRASI LANGSUNG)
+             ===================================================================== -->
+        <div id="page-about" class="hidden">
+            <section class="max-w-5xl mx-auto px-3 sm:px-4 pt-6 sm:pt-8 pb-4">
+                <div class="bg-white border-4 border-fege-black rounded-3xl p-5 sm:p-8 lg:p-10 shadow-brutal-lg relative overflow-hidden">
+                    <div class="absolute -right-12 -bottom-12 w-44 h-44 sm:w-56 sm:h-56 bg-fege-yellow rounded-full border-4 border-fege-black opacity-40 pointer-events-none"></div>
+                    <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
+                        <div class="lg:col-span-8 space-y-4">
+                            <div class="inline-block bg-fege-yellow border-2 border-fege-black px-3 py-1 rounded-xl text-[11px] sm:text-xs font-extrabold uppercase tracking-wider shadow-brutal-sm">
+                                🍌 untuk rasa yang sulit dilupakan
+                            </div>
+                            <h2 class="font-display text-3xl sm:text-4xl font-bold text-fege-black leading-tight">
+                                Menghadirkan Kehangatan Pisang Crispy Lumer di Setiap Gigitan
+                            </h2>
+                            <p class="text-sm sm:text-base text-gray-700 font-medium leading-relaxed">
+                                Berawal dari kecintaan terhadap camilan pisang goreng klasik yang dikreasikan secara modern, <strong class="text-fege-black">Pisang FeGe</strong> hadir di Gresik untuk menyajikan perpaduan tekstur renyah di luar, lembut manis di dalam, serta siraman saus glaze dan topping melimpah yang tak terlupakan.
+                            </p>
+                            <div class="pt-2 flex flex-wrap gap-3">
+                                <button onclick="switchPage('catalog')" class="bg-fege-black text-fege-yellow hover:bg-fege-dark px-5 py-3 rounded-2xl font-extrabold text-xs sm:text-sm inline-flex items-center gap-2 border-2 border-fege-black shadow-brutal-sm transition">
+                                    <i class="fa-solid fa-bag-shopping"></i>
+                                    <span>Lihat Daftar Menu &amp; Order</span>
+                                </button>
+                                <a href="https://www.google.com/maps?q=-7.1691745,112.6362787" target="_blank" rel="noopener noreferrer" 
+                                   class="bg-fege-light text-fege-black hover:bg-fege-yellow px-5 py-3 rounded-2xl font-extrabold text-xs sm:text-sm inline-flex items-center gap-2 border-2 border-fege-black shadow-brutal-sm transition">
+                                    <i class="fa-solid fa-location-dot text-red-600"></i>
+                                    <span>Kunjungi Gerai Kami</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-4 flex justify-center">
+                            <div class="bg-fege-yellow border-4 border-fege-black rounded-3xl p-5 sm:p-6 shadow-brutal text-center w-full max-w-xs">
+                                <div class="w-28 h-28 mx-auto rounded-3xl bg-fege-black border-4 border-fege-black overflow-hidden shadow-brutal-sm mb-4">
+                                    <img src="fege.png" alt="Logo Resmi Pisang FeGe" 
+                                         onerror="this.onerror=null; this.src='https://placehold.co/200x200/121212/FACC15?text=Pisang+FeGe';" 
+                                         class="w-full h-full object-cover">
+                                </div>
+                                <h3 class="font-display text-2xl font-bold text-fege-black">Pisang FeGe</h3>
+                                <p class="text-xs font-extrabold uppercase tracking-wider text-fege-black/80 mt-1">Teras Giri • Gresik</p>
+                                <div class="mt-4 pt-3 border-t-2 border-fege-black/20 text-xs font-bold text-fege-black">
+                                    <i class="fa-regular fa-clock mr-1"></i> Buka 14.00 - 22.00 WIB
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="max-w-5xl mx-auto px-3 sm:px-4 py-4">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+                    <div class="bg-white border-4 border-fege-black rounded-3xl p-5 shadow-brutal space-y-2.5">
+                        <div class="w-11 h-11 rounded-2xl bg-fege-yellow border-2 border-fege-black flex items-center justify-center text-xl shadow-brutal-sm">🍌</div>
+                        <h4 class="font-display text-lg font-bold text-fege-black">Pisang Pilihan &amp; Fresh</h4>
+                        <p class="text-xs text-gray-700 font-medium leading-relaxed">Digoreng dadakan saat pesanan masuk (<em>made by order</em>), memastikan kerenyahan maksimal saat dinikmati.</p>
+                    </div>
+                    <div class="bg-white border-4 border-fege-black rounded-3xl p-5 shadow-brutal space-y-2.5">
+                        <div class="w-11 h-11 rounded-2xl bg-fege-yellow border-2 border-fege-black flex items-center justify-center text-xl shadow-brutal-sm">🍫</div>
+                        <h4 class="font-display text-lg font-bold text-fege-black">Glaze &amp; Topping Melimpah</h4>
+                        <p class="text-xs text-gray-700 font-medium leading-relaxed">Varian rasa Gula Palm, Keju, Coklat, Tiramisu, Cappucino, hingga Greentea dengan takaran royal.</p>
+                    </div>
+                    <div class="bg-white border-4 border-fege-black rounded-3xl p-5 shadow-brutal space-y-2.5">
+                        <div class="w-11 h-11 rounded-2xl bg-fege-yellow border-2 border-fege-black flex items-center justify-center text-xl shadow-brutal-sm">⚡</div>
+                        <h4 class="font-display text-lg font-bold text-fege-black">Pesan Cepat Tanpa Antre</h4>
+                        <p class="text-xs text-gray-700 font-medium leading-relaxed">Pesan online untuk ambil langsung di Teras Giri, atau order melalui GrabFood, GoFood, dan ShopeeFood.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- FOOTER TOKO -->
+        <footer class="max-w-5xl mx-auto px-3 sm:px-4 pt-4 pb-12">
+            <div class="bg-fege-black text-white border-4 border-fege-black rounded-3xl p-6 sm:p-8 shadow-brutal-lg">
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-6 border-b border-white/15">
+                    <div class="space-y-2 max-w-md">
+                        <div class="flex items-center gap-3">
+                            <img src="fege.png" alt="Logo Pisang FeGe" 
+                                 onerror="this.onerror=null; this.src='https://placehold.co/100x100/FACC15/121212?text=FeGe';" 
+                                 class="w-10 h-10 rounded-xl object-cover border-2 border-fege-yellow">
+                            <div>
+                                <h3 class="font-display text-xl font-bold text-fege-yellow leading-tight">
+                                    Pisang Fege
+                                    <span class="block text-sm font-semibold text-white mt-0.5">
+                                        Pisang Keju &amp; Piscok
+                                    </span>
+                                </h3>
+                                <p class="text-xs text-gray-300 mt-1">untuk rasa yang sulit dilupakan</p>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-gray-300 leading-relaxed pt-1">
+                            <i class="fa-solid fa-location-dot text-fege-yellow mr-1.5"></i>
+                            Jl. Sunan Giri No. 82, Kawisanyar, Kebomas, Gresik (Teras Giri)
+                        </p>
+                        <p class="text-xs text-gray-300">
+                            <i class="fa-regular fa-clock text-fege-yellow mr-1.5"></i>
+                            Buka Setiap Hari: <strong class="text-white">14.00 - 22.00 WIB</strong>
+                        </p>
+                        <p class="text-xs text-gray-300 flex flex-wrap items-center gap-2">
+                            <span>
+                                <i class="fa-solid fa-compass text-fege-yellow mr-1.5"></i>
+                                Koordinat: <strong class="text-white">-7.1691745, 112.6362787</strong>
+                            </span>
+                            <button type="button" onclick="copyTextToClipboard('-7.1691745, 112.6362787', 'Koordinat berhasil disalin!')" 
+                                    class="text-[10px] bg-white/10 hover:bg-fege-yellow hover:text-fege-black px-2 py-0.5 rounded-md font-bold transition">
+                                <i class="fa-regular fa-copy mr-1"></i>Salin
+                            </button>
+                        </p>
+                    </div>
+
+                    <!-- Sosial Media & Kontak Langsung -->
+                    <div class="flex flex-wrap gap-2.5">
+                        <a href="https://wa.me/6285895108916" target="_blank" rel="noopener noreferrer" 
+                           class="inline-flex items-center gap-2 bg-[#25D366] text-fege-black px-3.5 py-2 rounded-xl font-extrabold text-xs hover:opacity-90 transition">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>085895108916</span>
+                        </a>
+                        <a href="https://instagram.com/pisang_fege" target="_blank" rel="noopener noreferrer" 
+                           class="inline-flex items-center gap-2 bg-white text-fege-black px-3.5 py-2 rounded-xl font-extrabold text-xs hover:bg-fege-yellow transition">
+                            <i class="fa-brands fa-instagram text-base text-pink-600"></i>
+                            <span>@pisang_fege</span>
+                        </a>
+                        <a href="https://tiktok.com/@pisang_fege" target="_blank" rel="noopener noreferrer" 
+                           class="inline-flex items-center gap-2 bg-white text-fege-black px-3.5 py-2 rounded-xl font-extrabold text-xs hover:bg-fege-yellow transition">
+                            <i class="fa-brands fa-tiktok text-base"></i>
+                            <span>pisang_fege</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- PETA LOKASI (GOOGLE MAPS EMBED) -->
+                <div class="py-5 border-b border-white/15 space-y-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <h4 class="font-display text-sm sm:text-base font-bold text-fege-yellow flex items-center gap-2">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                            <span>Peta Lokasi Pisang FeGe</span>
+                        </h4>
+                        <a href="https://www.google.com/maps?q=-7.1691745,112.6362787" target="_blank" rel="noopener noreferrer" 
+                           class="self-start sm:self-auto inline-flex items-center gap-1.5 bg-fege-yellow text-fege-black hover:bg-fege-amber px-3 py-1.5 rounded-xl font-extrabold text-[11px] transition">
+                            <i class="fa-solid fa-diamond-turn-right"></i>
+                            <span>Buka Rute di Google Maps</span>
+                        </a>
+                    </div>
+                    <div class="w-full h-56 sm:h-64 rounded-2xl overflow-hidden border-2 border-fege-yellow/80 bg-fege-dark">
+                        <iframe 
+                            title="Peta Lokasi Pisang FeGe Gresik"
+                            src="https://maps.google.com/maps?q=-7.1691745,112.6362787&z=17&output=embed"
+                            class="w-full h-full border-0"
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+
+                <div class="pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-gray-400 text-center sm:text-left">
+                    <p>&copy; 2026 <strong class="text-fege-yellow">Pisang FeGe</strong>. Semua Hak Dilindungi.</p>
+                    <div class="flex flex-wrap items-center justify-center sm:justify-end gap-3">
+                        <button type="button" onclick="switchPage('catalog')" class="text-gray-300 hover:text-fege-yellow font-bold underline">Katalog Menu</button>
+                        <span>•</span>
+                        <button type="button" onclick="switchPage('about')" class="text-fege-yellow hover:underline font-bold">Tentang Kami</button>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- FLOATING CART BAR (MUNCUL SAAT ADA ITEM DI KERANJANG) -->
+    <div id="floating-cart-bar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-lg bg-fege-black text-fege-yellow border-2 border-fege-yellow rounded-2xl p-3 sm:p-3.5 shadow-brutal-lg flex items-center justify-between gap-3 transition-all duration-300 translate-y-28 opacity-0 pointer-events-none">
+        <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 bg-fege-yellow text-fege-black rounded-xl flex items-center justify-center font-extrabold text-sm shrink-0">
+                <span id="float-count">0</span>
+            </div>
+            <div class="min-w-0">
+                <span class="block text-[10px] uppercase font-bold text-gray-300">Total Sementara</span>
+                <span id="float-total" class="font-display font-bold text-base sm:text-lg text-white truncate block">Rp 0</span>
+            </div>
+        </div>
+        <button onclick="toggleCartDrawer()" class="bg-fege-yellow text-fege-black hover:bg-fege-amber px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm flex items-center gap-1.5 shrink-0 transition">
+            <span>Checkout</span>
+            <i class="fa-solid fa-arrow-right"></i>
+        </button>
+    </div>
+                <!-- TOMBOL BACK TO TOP -->
+    <button id="back-to-top-btn" onclick="scrollToTop()" title="Kembali ke atas"
+            class="fixed bottom-24 right-4 sm:bottom-6 sm:right-6 z-40 w-11 h-11 sm:w-12 sm:h-12 bg-fege-yellow text-fege-black hover:bg-fege-amber border-2 border-fege-black rounded-2xl shadow-brutal-sm flex items-center justify-center transition-all duration-300 opacity-0 translate-y-6 pointer-events-none active:translate-y-0.5">
+        <i class="fa-solid fa-arrow-up text-base sm:text-lg font-extrabold"></i>
+    </button>
+
+    <!-- =====================================================================
+         MODAL KUSTOMISASI MENU (PILIH VARIAN MIX & EXTRA TOPPING)
+         ===================================================================== -->
+    <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-3 sm:p-4">
+        <div class="bg-white w-full max-w-md max-h-[90vh] border-4 border-fege-black rounded-3xl shadow-brutal-lg flex flex-col overflow-hidden">
+            <!-- Modal Header -->
+            <div class="bg-fege-yellow border-b-4 border-fege-black p-4 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-fege-black/80">Kustomisasi Pesanan</span>
+                    <h3 id="modal-item-name" class="font-display text-lg sm:text-xl font-bold text-fege-black truncate">Nama Menu</h3>
+                </div>
+                <button onclick="closeCustomModal()" class="w-9 h-9 bg-white border-2 border-fege-black rounded-xl flex items-center justify-center hover:bg-fege-black hover:text-white transition font-bold shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-4 sm:p-5 overflow-y-auto space-y-5 flex-1">
+                <!-- Khusus Menu Mix 2 Rasa: Pilih 2 Varian -->
+                <div id="mix-flavor-section" class="hidden space-y-2.5 bg-fege-light p-3.5 rounded-2xl border-2 border-fege-black">
+                    <div class="flex items-center justify-between">
+                        <label class="font-bold text-sm text-fege-black">Pilih 2 Varian Rasa <span class="text-red-600">*</span></label>
+                        <span id="mix-counter" class="text-xs font-extrabold bg-fege-black text-fege-yellow px-2 py-0.5 rounded-full">0/2 dipilih</span>
+                    </div>
+                    <p class="text-xs text-gray-600 font-medium">Sesuai ketentuan menu: Mix 2 Rasa (Kecuali Keju).</p>
+                    <div id="mix-options-list" class="grid grid-cols-2 gap-2 pt-1">
+                        <!-- Checkbox rasa di-render JS -->
+                    </div>
+                </div>
+
+                <!-- Pilihan Extra Topping -->
+                <div class="space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <label class="font-bold text-sm text-fege-black">Extra Topping (Opsional)</label>
+                        <span class="text-xs font-bold text-gray-500">+Rp 5.000 / item</span>
+                    </div>
+                    <div id="topping-options-list" class="space-y-2">
+                        <!-- Checkbox topping di-render JS -->
+                    </div>
+                </div>
+
+                <!-- Catatan Tambahan -->
+                <div class="space-y-1.5">
+                    <label for="item-note" class="font-bold text-sm text-fege-black">Catatan Khusus (Opsional)</label>
+                    <input type="text" id="item-note" placeholder="Contoh: Saus dipisah / pisang agak kering..." 
+                           class="w-full px-3.5 py-2.5 bg-gray-50 border-2 border-fege-black rounded-xl text-sm font-medium focus:outline-none focus:bg-white">
+                </div>
+
+                <!-- Jumlah Porsi -->
+                <div class="flex items-center justify-between pt-2 border-t-2 border-dashed border-gray-300">
+                    <span class="font-bold text-sm text-fege-black">Jumlah Porsi</span>
+                    <div class="flex items-center gap-3 bg-fege-light border-2 border-fege-black rounded-xl p-1">
+                        <button type="button" onclick="changeModalQty(-1)" class="w-8 h-8 bg-white border border-fege-black rounded-lg font-extrabold hover:bg-fege-yellow">-</button>
+                        <span id="modal-qty" class="font-extrabold text-base w-6 text-center">1</span>
+                        <button type="button" onclick="changeModalQty(1)" class="w-8 h-8 bg-fege-black text-fege-yellow rounded-lg font-extrabold hover:bg-fege-dark">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="p-4 bg-gray-50 border-t-4 border-fege-black">
+                <button id="btn-save-item" onclick="confirmAddToCart()" class="w-full bg-fege-black text-fege-yellow hover:bg-fege-dark py-3.5 rounded-2xl font-extrabold text-sm sm:text-base flex items-center justify-between px-5 transition shadow-brutal-sm">
+                    <span>Tambah ke Keranjang</span>
+                    <span id="modal-subtotal">Rp 19.000</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         DRAWER KERANJANG & CHECKOUT WHATSAPP
+         ===================================================================== -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden justify-end bg-black/70 backdrop-blur-sm">
+        <div class="bg-white w-full max-w-md h-full border-l-4 border-fege-black flex flex-col justify-between overflow-hidden">
+            <!-- Header Keranjang -->
+            <div class="bg-fege-yellow border-b-4 border-fege-black p-4 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-bag-shopping text-xl text-fege-black"></i>
+                    <h3 class="font-display text-xl font-bold text-fege-black">Keranjang Belanja</h3>
+                </div>
+                <button onclick="toggleCartDrawer()" class="w-9 h-9 bg-white border-2 border-fege-black rounded-xl flex items-center justify-center hover:bg-fege-black hover:text-white transition font-bold">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Konten Keranjang & Form Checkout -->
+            <div class="flex-1 overflow-y-auto p-3.5 sm:p-4 space-y-5">
+                <!-- Tombol Kosongkan Keranjang -->
+                <div id="cart-tools-bar" class="hidden flex items-center justify-between gap-2 pb-2 border-b-2 border-dashed border-gray-200">
+                    <span class="text-xs font-bold text-gray-600" id="cart-summary-count">0 item dipilih</span>
+                    <button type="button" onclick="clearCart()" class="text-xs font-extrabold text-red-600 hover:underline flex items-center gap-1">
+                        <i class="fa-solid fa-trash-can"></i> Kosongkan Keranjang
+                    </button>
+                </div>
+
+                <!-- Daftar Item Keranjang -->
+                <div id="cart-items-container" class="space-y-3">
+                    <!-- Item keranjang di-render JS -->
+                </div>
+
+                <!-- Kode Promo / Voucher Diskon -->
+                <div id="promo-section" class="hidden bg-gray-50 border-2 border-fege-black rounded-2xl p-3 space-y-2">
+                    <label class="block text-[11px] font-extrabold uppercase text-fege-black">Punya Kode Promo? (Coba: <span class="underline">FEGEHEMAT</span>)</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="promo-code-input" placeholder="Masukkan kode promo..." 
+                               class="flex-1 px-3 py-2 bg-white border-2 border-fege-black rounded-xl text-xs font-bold uppercase focus:outline-none">
+                        <button type="button" onclick="applyPromoCode()" class="bg-fege-black text-fege-yellow px-3.5 py-2 rounded-xl text-xs font-extrabold hover:bg-fege-dark transition">
+                            Pakai
+                        </button>
+                    </div>
+                    <p id="promo-feedback" class="text-[11px] font-bold hidden"></p>
+                </div>
+
+                <!-- Form Data Pemesan -->
+                <div id="checkout-form-section" class="hidden space-y-4 pt-4 border-t-4 border-fege-black">
+                    <div class="bg-fege-light border-2 border-fege-black rounded-2xl p-3 flex items-start gap-2.5">
+                        <i class="fa-solid fa-store text-fege-black mt-0.5 shrink-0"></i>
+                        <div class="text-xs min-w-0 break-words">
+                            <p class="font-extrabold text-fege-black uppercase">Metode: Ambil Sendiri di Toko (Self Pick-Up)</p>
+                            <p class="text-gray-700 font-medium mt-0.5">Jl. Sunan Giri No. 82, Kawisanyar, Kebomas, Gresik (Teras Giri)</p>
+                        </div>
+                    </div>
+
+                    <!-- Nama Pemesan -->
+                    <div>
+                        <label class="block text-xs font-extrabold uppercase text-fege-black mb-1">Nama Pemesan <span class="text-red-600">*</span></label>
+                        <input type="text" id="cust-name" oninput="saveState()" placeholder="Masukkan nama kamu..." 
+                               class="w-full px-3.5 py-2.5 bg-white border-2 border-fege-black rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-fege-yellow">
+                    </div>
+
+                    <!-- Estimasi Jam Ambil -->
+                    <div>
+                        <label class="block text-xs font-extrabold uppercase text-fege-black mb-1">Jam Pengambilan di Toko <span class="text-red-600">*</span></label>
+                        <div class="flex flex-wrap gap-1.5 mb-2">
+                            <button type="button" onclick="setQuickPickup('15 Menit Lagi')" class="bg-fege-light hover:bg-fege-yellow border border-fege-black px-2.5 py-1 rounded-lg text-[11px] font-bold transition">⚡ 15 Menit Lagi</button>
+                            <button type="button" onclick="setQuickPickup('30 Menit Lagi')" class="bg-fege-light hover:bg-fege-yellow border border-fege-black px-2.5 py-1 rounded-lg text-[11px] font-bold transition">🕒 30 Menit Lagi</button>
+                            <button type="button" onclick="setQuickPickup('Jam 17.00 WIB')" class="bg-fege-light hover:bg-fege-yellow border border-fege-black px-2.5 py-1 rounded-lg text-[11px] font-bold transition">🌅 Jam 17.00</button>
+                            <button type="button" onclick="setQuickPickup('Jam 20.00 WIB')" class="bg-fege-light hover:bg-fege-yellow border border-fege-black px-2.5 py-1 rounded-lg text-[11px] font-bold transition">🌙 Jam 20.00</button>
+                        </div>
+                        <input type="text" id="pickup-time" placeholder="Contoh: 15 menit lagi / Jam 19.30 WIB" 
+                               class="w-full px-3.5 py-2.5 bg-white border-2 border-fege-black rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-fege-yellow">
+                    </div>
+
+                    <!-- Pilihan Metode Pembayaran -->
+                    <div>
+                        <label class="block text-xs font-extrabold uppercase text-fege-black mb-1.5">Metode Pembayaran <span class="text-red-600">*</span></label>
+                        <div class="grid grid-cols-1 gap-2">
+                            <label class="payment-option flex items-center justify-between gap-2 p-3 border-2 border-fege-black rounded-xl cursor-pointer bg-white hover:bg-fege-light transition">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <input type="radio" name="payment_method" value="QRIS (Scan Barcode)" checked onchange="updatePaymentInfo()" class="w-4 h-4 accent-fege-black shrink-0">
+                                    <span class="font-bold text-xs sm:text-sm truncate">QRIS (Semua E-Wallet / M-Banking)</span>
+                                </div>
+                                <i class="fa-solid fa-qrcode text-lg shrink-0"></i>
+                            </label>
+
+                            <label class="payment-option flex items-center justify-between gap-2 p-3 border-2 border-fege-black rounded-xl cursor-pointer bg-white hover:bg-fege-light transition">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <input type="radio" name="payment_method" value="E-Wallet (DANA / GoPay / OVO / ShopeePay)" onchange="updatePaymentInfo()" class="w-4 h-4 accent-fege-black shrink-0">
+                                    <span class="font-bold text-xs sm:text-sm truncate">E-Wallet (DANA / GoPay / OVO)</span>
+                                </div>
+                                <i class="fa-solid fa-wallet text-lg shrink-0"></i>
+                            </label>
+
+                            <label class="payment-option flex items-center justify-between gap-2 p-3 border-2 border-fege-black rounded-xl cursor-pointer bg-white hover:bg-fege-light transition">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <input type="radio" name="payment_method" value="Transfer Bank BCA" onchange="updatePaymentInfo()" class="w-4 h-4 accent-fege-black shrink-0">
+                                    <span class="font-bold text-xs sm:text-sm truncate">Transfer Bank BCA</span>
+                                </div>
+                                <i class="fa-solid fa-building-columns text-lg shrink-0"></i>
+                            </label>
+                        </div>
+
+                        <!-- Box Info Rekening / Nomor Pembayaran -->
+                        <div id="payment-detail-box" class="mt-2.5 bg-fege-black text-fege-yellow p-3.5 rounded-2xl text-xs space-y-1.5 break-words">
+                            <!-- Di-update otomatis via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Checkout -->
+            <div id="cart-footer" class="hidden p-3.5 sm:p-4 bg-fege-yellow border-t-4 border-fege-black space-y-2.5">
+                <div id="discount-row" class="hidden flex items-center justify-between text-xs font-bold text-green-900">
+                    <span>Diskon Promo (<span id="applied-promo-label"></span>)</span>
+                    <span id="drawer-discount-amount">-Rp 0</span>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="font-bold text-sm text-fege-black">Total Pembayaran</span>
+                    <span id="drawer-total-price" class="font-display font-extrabold text-xl sm:text-2xl text-fege-black">Rp 0</span>
+                </div>
+                <div class="grid grid-cols-5 gap-2">
+                    <button type="button" onclick="copyOrderSummary()" title="Salin Rincian Pesanan" class="col-span-1 bg-white hover:bg-fege-light text-fege-black border-2 border-fege-black py-3 rounded-2xl font-extrabold text-sm flex items-center justify-center shadow-brutal-sm transition">
+                        <i class="fa-regular fa-copy text-base"></i>
+                    </button>
+                    <button onclick="sendWhatsAppOrder()" class="col-span-4 bg-[#25D366] hover:bg-[#20bd5a] text-fege-black border-2 border-fege-black py-3 rounded-2xl font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 shadow-brutal transition active:translate-y-0.5">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>Kirim ke WhatsApp</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CUSTOM TOAST NOTIFICATION -->
+    <div id="toast-box" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-sm bg-fege-black text-fege-yellow border-2 border-fege-yellow px-4 py-2.5 rounded-2xl font-bold text-xs sm:text-sm shadow-xl flex items-center justify-center gap-2 transition-all duration-300 opacity-0 pointer-events-none -translate-y-4 text-center">
+        <i class="fa-solid fa-circle-check text-green-400 shrink-0"></i>
+        <span id="toast-message">Berhasil ditambahkan!</span>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT LOGIC & KONFIGURASI TOKO
+         ===================================================================== -->
+    <script>
+        const STORE_CONFIG = {
+            storeName: "Pisang FeGe",
+            logoFile: "fege.png",
+            whatsappNumber: "6285895108916",
+            address: "Jl. Sunan Giri No. 82, Kawisanyar, Kebomas, Gresik (Teras Giri)",
+            openHour: 14,
+            closeHour: 22,
+            promoCodes: {
+                "FEGEHEMAT": { type: "nominal", value: 2000, minOrder: 25000, desc: "Potongan Rp 2.000 (Min. belanja Rp 25.000)" },
+                "TERASGIRI": { type: "percent", value: 10, minOrder: 40000, desc: "Diskon 10% (Min. belanja Rp 40.000)" }
+            },
+            paymentDetails: {
+                "QRIS (Scan Barcode)": {
+                    title: "Pembayaran via QRIS",
+                    desc: "Barcode QRIS resmi Pisang FeGe akan dikirimkan langsung di chat WhatsApp setelah Anda klik tombol Kirim Pesanan.",
+                    copyText: ""
+                },
+                "E-Wallet (DANA / GoPay / OVO / ShopeePay)": {
+                    title: "Transfer E-Wallet (DANA / GoPay / OVO)",
+                    desc: "Nomor Tujuan: 085895108916 (a.n. Pisang FeGe). Silakan kirim bukti transfer di WhatsApp.",
+                    copyText: "085895108916"
+                },
+                "Transfer Bank BCA": {
+                    title: "Transfer Bank BCA",
+                    desc: "No. Rekening BCA: 1234567890 (a.n. Pisang FeGe) — *Ubah nomor rekening ini di kode STORE_CONFIG",
+                    copyText: "1234567890"
+                }
+            }
+        };
+
+        const LOADER_CONFIG = {
+            intervalMs: 55,
+            stepAwal: 3,
+            stepTengah: 2,
+            stepAkhir: 2,
+            jedaSelesaiMs: 550,
+            durasiFadeOutMs: 700
+        };
+
+        /* =================================================================
+           DAFTAR MENU & GAMBAR PRODUK
+           Ganti nilai 'image' dengan nama file gambar Anda (contoh: "img/original.jpg")
+           ================================================================= */
+        const MENU_ITEMS = [
+            {
+                id: "pisang-original",
+                name: "Pisang Original",
+                price: 14000,
+                category: "utama",
+                badge: "Klasik",
+                desc: "Pisang goreng crispy renyah di luar, lembut manis di dalam dengan taburan gula halus spesial.",
+                image: "images/pisang-original.jpg"
+            },
+            {
+                id: "pisang-gula-palm",
+                name: "Pisang Gula Palm",
+                price: 16000,
+                category: "utama",
+                badge: "Favorit",
+                desc: "Perpaduan pisang crispy hangat dengan karamelisasi gula palm aromatik yang manis legit.",
+                image: "images/pisang-gula-palm.jpg"
+            },
+            {
+                id: "pisang-keju",
+                name: "Pisang Keju",
+                price: 19000,
+                category: "utama",
+                badge: "Best Seller",
+                desc: "Pisang crispy melimpah parutan keju cheddar gurih berpadu susu kental manis.",
+                image: "images/pisang-keju.jpg"
+            },
+            {
+                id: "pisang-coklat",
+                name: "Pisang Coklat",
+                price: 19000,
+                category: "utama",
+                badge: "Best Seller",
+                desc: "Lumeran saus coklat premium tebal yang menyelimuti setiap potongan pisang crispy.",
+                image: "images/pisang-coklat.jpg"
+            },
+            {
+                id: "pisang-tiramisu",
+                name: "Pisang Tiramisu",
+                price: 19000,
+                category: "utama",
+                badge: "Lumer",
+                desc: "Glaze tiramisu creamy dengan aroma kopi lembut yang memanjakan lidah.",
+                image: "images/pisang-tiramisu.jpg"
+            },
+            {
+                id: "pisang-cappucino",
+                name: "Pisang Cappucino",
+                price: 19000,
+                category: "utama",
+                badge: "Aromatik",
+                desc: "Saus glaze cappucino manis-pahit seimbang, cocok untuk pecinta rasa kopi.",
+                image: "images/pisang-cappucino.jpg"
+            },
+            {
+                id: "pisang-greentea",
+                name: "Pisang Greentea",
+                price: 20000,
+                category: "utama",
+                badge: "Premium",
+                desc: "Balutan glaze matcha greentea otentik yang wangi, manis, dan super lumer.",
+                image: "images/pisang-greentea.jpg"
+            },
+            {
+                id: "mix-2-rasa",
+                name: "Mix 2 Rasa (Kec. Keju)",
+                price: 21000,
+                category: "spesial",
+                isMix: true,
+                badge: "Combo 2 Rasa",
+                desc: "Bebas kombinasikan 2 varian rasa favoritmu dalam 1 box! (Kecuali varian Keju).",
+                image: "images/mix-2-rasa.jpg"
+            }
+        ];
+
+        const EXTRA_TOPPINGS = [
+            { id: "top-milo", name: "Milo", price: 5000 },
+            { id: "top-oreo", name: "Oreo", price: 5000 },
+            { id: "top-chocochip", name: "Choco Chip", price: 5000 },
+            { id: "top-keju", name: "Keju", price: 5000 }
+        ];
+
+        const MIX_FLAVOR_OPTIONS = [
+            "Original",
+            "Gula Palm",
+            "Coklat",
+            "Tiramisu",
+            "Cappucino",
+            "Greentea"
+        ];
+
+        let cart = [];
+        let currentCategory = 'all';
+        let activeModalItem = null;
+        let modalQty = 1;
+        let appliedPromo = null;
+
+        function initCirclePreloader() {
+            const preloader = document.getElementById("page-preloader");
+            const appWrapper = document.getElementById("main-app-wrapper");
+            const circleBar = document.getElementById("loader-circle-bar");
+            const percentText = document.getElementById("loader-percent-text");
+            const statusText = document.getElementById("loader-status-text");
+            const loaderLogo = document.getElementById("loader-logo");
+
+            if (loaderLogo) {
+                loaderLogo.src = STORE_CONFIG.logoFile;
+            }
+
+            const radius = 68;
+            const circumference = 2 * Math.PI * radius;
+            circleBar.style.strokeDasharray = `${circumference}`;
+            circleBar.style.strokeDashoffset = `${circumference}`;
+
+            let currentPercent = 0;
+            let pageFullyLoaded = document.readyState === "complete";
+
+            window.addEventListener("load", () => {
+                pageFullyLoaded = true;
+            });
+
+            const updateCircleProgress = (pct) => {
+                const offset = circumference - (pct / 100) * circumference;
+                circleBar.style.strokeDashoffset = offset;
+                percentText.textContent = `${pct}%`;
+
+                if (pct < 35) {
+                    statusText.textContent = "Menyiapkan dapur Pisang FeGe...";
+                } else if (pct < 70) {
+                    statusText.textContent = "Memuat katalog rasa & topping...";
+                } else if (pct < 100) {
+                    statusText.textContent = "Hampir siap disajikan...";
+                } else {
+                    statusText.textContent = "Selamat datang di Pisang FeGe! 🍌";
+                }
+            };
+
+            const interval = setInterval(() => {
+                if (currentPercent >= 90 && !pageFullyLoaded) {
+                    return;
+                }
+
+                let step = LOADER_CONFIG.stepAkhir;
+                if (currentPercent < 60) {
+                    step = LOADER_CONFIG.stepAwal;
+                } else if (currentPercent < 90) {
+                    step = LOADER_CONFIG.stepTengah;
+                }
+
+                currentPercent = Math.min(100, currentPercent + step);
+                updateCircleProgress(currentPercent);
+
+                if (currentPercent >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        appWrapper.classList.remove("opacity-0");
+                        appWrapper.classList.add("opacity-100");
+                        document.body.classList.remove("is-loading");
+
+                        preloader.classList.add("opacity-0", "scale-105", "pointer-events-none");
+                        setTimeout(() => {
+                            preloader.style.display = "none";
+                        }, LOADER_CONFIG.durasiFadeOutMs);
+                    }, LOADER_CONFIG.jedaSelesaiMs);
+                }
+            }, LOADER_CONFIG.intervalMs);
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            initCirclePreloader();
+
+            document.getElementById("store-logo").src = STORE_CONFIG.logoFile;
+            document.getElementById("header-store-name").textContent = STORE_CONFIG.storeName;
+            document.getElementById("display-address").textContent = STORE_CONFIG.address;
+            
+            loadSavedState();
+            updateStoreStatus();
+            renderMenu();
+            updatePaymentInfo();
+            updateCartUI();
+
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") {
+                    closeCustomModal();
+                    const drawer = document.getElementById("cart-drawer");
+                    if (!drawer.classList.contains("hidden")) {
+                        toggleCartDrawer();
+                    }
+                }
+            });
+        });
+
+        function loadSavedState() {
+            try {
+                const savedCart = localStorage.getItem("fege_cart_v1");
+                if (savedCart) cart = JSON.parse(savedCart);
+                const savedName = localStorage.getItem("fege_cust_name");
+                if (savedName) document.getElementById("cust-name").value = savedName;
+            } catch (e) {
+                console.warn("Storage tidak tersedia:", e);
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem("fege_cart_v1", JSON.stringify(cart));
+                const nameVal = document.getElementById("cust-name").value.trim();
+                if (nameVal) localStorage.setItem("fege_cust_name", nameVal);
+            } catch (e) {}
+        }
+
+        function switchPage(page) {
+            const catalogEl = document.getElementById("page-catalog");
+            const aboutEl = document.getElementById("page-about");
+            const btnCatalog = document.getElementById("nav-tab-catalog");
+            const floatBar = document.getElementById("floating-cart-bar");
+
+            if (!catalogEl || !aboutEl) return;
+
+            if (page === "about") {
+                catalogEl.classList.add("hidden");
+                aboutEl.classList.remove("hidden");
+                if (btnCatalog) btnCatalog.classList.remove("hidden");
+                if (floatBar) floatBar.classList.add("hidden");
+            } else {
+                aboutEl.classList.add("hidden");
+                catalogEl.classList.remove("hidden");
+                if (btnCatalog) btnCatalog.classList.add("hidden");
+                if (floatBar) floatBar.classList.remove("hidden");
+                updateCartUI();
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function updateStoreStatus() {
+            const now = new Date();
+            const hour = now.getHours();
+            const isOpen = hour >= STORE_CONFIG.openHour && hour < STORE_CONFIG.closeHour;
+            const dot = document.getElementById("store-status-dot");
+            const text = document.getElementById("store-status-text");
+            const heroDot = document.getElementById("hero-status-dot");
+            const heroLabel = document.getElementById("hero-status-label");
+
+            if (isOpen) {
+                dot.className = "w-2 h-2 rounded-full bg-green-400 animate-pulse shrink-0";
+                text.textContent = "Buka • Ambil di Toko";
+                if (heroDot) heroDot.className = "w-2 h-2 rounded-full bg-green-500 animate-pulse";
+                if (heroLabel) heroLabel.textContent = "Sedang Buka • Siap Order";
+            } else {
+                dot.className = "w-2 h-2 rounded-full bg-red-400 shrink-0";
+                text.textContent = "Tutup • Buka 14.00 WIB";
+                if (heroDot) heroDot.className = "w-2 h-2 rounded-full bg-red-500";
+                if (heroLabel) heroLabel.textContent = "Tutup • Pre-Order Buka Jam 14.00";
+            }
+        }
+
+        function formatRupiah(num) {
+            return "Rp " + num.toLocaleString("id-ID");
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById("toast-box");
+            document.getElementById("toast-message").textContent = msg;
+            toast.classList.remove("opacity-0", "-translate-y-4", "pointer-events-none");
+            toast.classList.add("opacity-100", "translate-y-0");
+            
+            setTimeout(() => {
+                toast.classList.add("opacity-0", "-translate-y-4", "pointer-events-none");
+                toast.classList.remove("opacity-100", "translate-y-0");
+            }, 2600);
+        }
+
+        function filterCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll(".cat-btn").forEach(btn => {
+                btn.classList.remove("bg-fege-black", "text-fege-yellow");
+                btn.classList.add("bg-white", "text-fege-black");
+            });
+            const activeBtn = document.getElementById(`btn-cat-${cat}`);
+            if (activeBtn) {
+                activeBtn.classList.remove("bg-white", "text-fege-black");
+                activeBtn.classList.add("bg-fege-black", "text-fege-yellow");
+            }
+            renderMenu();
+        }
+
+        function renderMenu() {
+            const grid = document.getElementById("menu-grid");
+            const keyword = document.getElementById("search-input").value.toLowerCase().trim();
+
+            const filtered = MENU_ITEMS.filter(item => {
+                let matchCat = false;
+                if (currentCategory === 'all') matchCat = true;
+                else if (currentCategory === 'bestseller') matchCat = (item.badge === 'Best Seller' || item.badge === 'Favorit');
+                else matchCat = item.category === currentCategory;
+
+                const matchSearch = item.name.toLowerCase().includes(keyword) || item.desc.toLowerCase().includes(keyword);
+                return matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-white border-4 border-fege-black rounded-3xl p-8 text-center shadow-brutal">
+                        <p class="text-3xl mb-2">🔍</p>
+                        <p class="font-display font-bold text-lg text-fege-black">Menu tidak ditemukan</p>
+                        <p class="text-xs text-gray-600 mt-1">Coba kata kunci lain atau klik "Semua Menu".</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(item => `
+                <div class="bg-white border-4 border-fege-black rounded-3xl overflow-hidden flex flex-col justify-between shadow-brutal hover:-translate-y-1 transition-transform">
+                    <div>
+                        <!-- Area Gambar Produk (Rasio 1:1 / Persegi) -->
+                        <div class="relative w-full aspect-square bg-fege-light border-b-4 border-fege-black overflow-hidden">
+                            <img src="${item.image}" alt="${item.name}"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/600x600/FEF9C3/121212?text=${encodeURIComponent(item.name)}';"
+                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                            <span class="absolute top-3 right-3 bg-fege-yellow border-2 border-fege-black px-2.5 py-0.5 rounded-xl text-[11px] font-extrabold uppercase shadow-brutal-sm">
+                                ${item.badge}
+                            </span>
+                        </div>
+                        <div class="p-4 sm:p-5 pb-0">
+                            <h4 class="font-display text-lg sm:text-xl font-bold text-fege-black leading-snug">
+                                ${item.name}
+                            </h4>
+                            <p class="text-xs text-gray-600 font-medium mt-1.5 leading-relaxed">
+                                ${item.desc}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="p-4 sm:p-5 pt-4 mt-4 border-t-2 border-dashed border-gray-200 flex items-center justify-between gap-2">
+                        <div>
+                            <span class="block text-[10px] font-bold uppercase text-gray-500">Harga</span>
+                            <span class="font-display font-extrabold text-lg sm:text-xl text-fege-black">
+                                ${formatRupiah(item.price)}
+                            </span>
+                        </div>
+                        <button onclick="openCustomModal('${item.id}')" 
+                                class="bg-fege-black text-fege-yellow hover:bg-fege-dark active:scale-95 px-3.5 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm flex items-center gap-1.5 border-2 border-fege-black shadow-brutal-sm transition">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Tambah</span>
+                        </button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function openCustomModal(itemId) {
+            const item = MENU_ITEMS.find(m => m.id === itemId);
+            if (!item) return;
+
+            activeModalItem = item;
+            modalQty = 1;
+            document.getElementById("modal-item-name").textContent = item.name;
+            document.getElementById("modal-qty").textContent = modalQty;
+            document.getElementById("item-note").value = "";
+
+            const mixSection = document.getElementById("mix-flavor-section");
+            const mixList = document.getElementById("mix-options-list");
+            if (item.isMix) {
+                mixSection.classList.remove("hidden");
+                mixList.innerHTML = MIX_FLAVOR_OPTIONS.map(flavor => `
+                    <label class="flex items-center gap-2 bg-white border-2 border-fege-black px-3 py-2 rounded-xl cursor-pointer hover:bg-fege-yellow/30 text-xs font-bold">
+                        <input type="checkbox" name="mix_flavor" value="${flavor}" onchange="handleMixSelection(this)" class="w-4 h-4 accent-fege-black">
+                        <span>${flavor}</span>
+                    </label>
+                `).join("");
+                updateMixCounter();
+            } else {
+                mixSection.classList.add("hidden");
+                mixList.innerHTML = "";
+            }
+
+            const toppingList = document.getElementById("topping-options-list");
+            toppingList.innerHTML = EXTRA_TOPPINGS.map(top => `
+                <label class="flex items-center justify-between bg-gray-50 border-2 border-fege-black px-3.5 py-2.5 rounded-xl cursor-pointer hover:bg-fege-light transition">
+                    <div class="flex items-center gap-2.5">
+                        <input type="checkbox" name="extra_topping" value="${top.id}" onchange="updateModalSubtotal()" class="w-4 h-4 accent-fege-black">
+                        <span class="font-bold text-xs sm:text-sm text-fege-black">${top.name}</span>
+                    </div>
+                    <span class="text-xs font-extrabold text-fege-black">+${formatRupiah(top.price)}</span>
+                </label>
+            `).join("");
+
+            updateModalSubtotal();
+            const modal = document.getElementById("custom-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeCustomModal() {
+            const modal = document.getElementById("custom-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            activeModalItem = null;
+        }
+
+        function handleMixSelection(checkbox) {
+            const checked = document.querySelectorAll('input[name="mix_flavor"]:checked');
+            if (checked.length > 2) {
+                checkbox.checked = false;
+                showToast("Maksimal pilih 2 varian rasa ya!");
+            }
+            updateMixCounter();
+        }
+
+        function updateMixCounter() {
+            const count = document.querySelectorAll('input[name="mix_flavor"]:checked').length;
+            const counter = document.getElementById("mix-counter");
+            if (counter) counter.textContent = `${count}/2 dipilih`;
+        }
+
+        function changeModalQty(delta) {
+            modalQty = Math.max(1, modalQty + delta);
+            document.getElementById("modal-qty").textContent = modalQty;
+            updateModalSubtotal();
+        }
+
+        function updateModalSubtotal() {
+            if (!activeModalItem) return;
+            let toppingTotal = 0;
+            document.querySelectorAll('input[name="extra_topping"]:checked').forEach(cb => {
+                const topObj = EXTRA_TOPPINGS.find(t => t.id === cb.value);
+                if (topObj) toppingTotal += topObj.price;
+            });
+            const subtotal = (activeModalItem.price + toppingTotal) * modalQty;
+            document.getElementById("modal-subtotal").textContent = formatRupiah(subtotal);
+        }
+
+        function confirmAddToCart() {
+            if (!activeModalItem) return;
+
+            let selectedMix = [];
+            if (activeModalItem.isMix) {
+                document.querySelectorAll('input[name="mix_flavor"]:checked').forEach(cb => {
+                    selectedMix.push(cb.value);
+                });
+                if (selectedMix.length !== 2) {
+                    showToast("Silakan pilih tepat 2 varian rasa untuk Mix 2 Rasa!");
+                    return;
+                }
+            }
+
+            let selectedToppings = [];
+            let toppingCost = 0;
+            document.querySelectorAll('input[name="extra_topping"]:checked').forEach(cb => {
+                const topObj = EXTRA_TOPPINGS.find(t => t.id === cb.value);
+                if (topObj) {
+                    selectedToppings.push(topObj);
+                    toppingCost += topObj.price;
+                }
+            });
+
+            const note = document.getElementById("item-note").value.trim();
+            const unitPrice = activeModalItem.price + toppingCost;
+
+            cart.push({
+                id: activeModalItem.id,
+                name: activeModalItem.name,
+                unitPrice: unitPrice,
+                qty: modalQty,
+                mixFlavors: selectedMix,
+                toppings: selectedToppings,
+                note: note
+            });
+
+            const addedName = activeModalItem.name;
+            closeCustomModal();
+            updateCartUI();
+            showToast(`${addedName} ditambahkan ke keranjang!`);
+        }
+
+        function toggleCartDrawer() {
+            const drawer = document.getElementById("cart-drawer");
+            if (drawer.classList.contains("hidden")) {
+                drawer.classList.remove("hidden");
+                drawer.classList.add("flex");
+                updateCartUI();
+            } else {
+                drawer.classList.add("hidden");
+                drawer.classList.remove("flex");
+            }
+        }
+
+        function updateCartItemQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            saveState();
+            updateCartUI();
+        }
+
+        function clearCart() {
+            cart = [];
+            appliedPromo = null;
+            document.getElementById("promo-code-input").value = "";
+            document.getElementById("promo-feedback").classList.add("hidden");
+            saveState();
+            updateCartUI();
+            showToast("Keranjang dikosongkan");
+        }
+
+        function setQuickPickup(label) {
+            document.getElementById("pickup-time").value = label;
+        }
+
+        function applyPromoCode() {
+            const code = document.getElementById("promo-code-input").value.trim().toUpperCase();
+            const feedback = document.getElementById("promo-feedback");
+            const subtotal = cart.reduce((sum, item) => sum + (item.unitPrice * item.qty), 0);
+
+            if (!code) {
+                appliedPromo = null;
+                feedback.classList.add("hidden");
+                updateCartUI();
+                return;
+            }
+
+            const promo = STORE_CONFIG.promoCodes[code];
+            if (!promo) {
+                appliedPromo = null;
+                feedback.textContent = "❌ Kode promo tidak valid.";
+                feedback.className = "text-[11px] font-bold text-red-600 block";
+                updateCartUI();
+                return;
+            }
+
+            if (subtotal < promo.minOrder) {
+                appliedPromo = null;
+                feedback.textContent = `⚠️ Minimal belanja ${formatRupiah(promo.minOrder)} untuk kode ${code}.`;
+                feedback.className = "text-[11px] font-bold text-amber-700 block";
+                updateCartUI();
+                return;
+            }
+
+            appliedPromo = { code, ...promo };
+            feedback.textContent = `✅ Promo ${code} aktif: ${promo.desc}`;
+            feedback.className = "text-[11px] font-bold text-green-700 block";
+            updateCartUI();
+            showToast(`Kode promo ${code} berhasil diterapkan!`);
+        }
+
+        function calculateTotals() {
+            const subtotal = cart.reduce((sum, item) => sum + (item.unitPrice * item.qty), 0);
+            let discount = 0;
+
+            if (appliedPromo && subtotal >= appliedPromo.minOrder) {
+                if (appliedPromo.type === "nominal") {
+                    discount = appliedPromo.value;
+                } else if (appliedPromo.type === "percent") {
+                    discount = Math.round((subtotal * appliedPromo.value) / 100);
+                }
+            } else if (appliedPromo && subtotal < appliedPromo.minOrder) {
+                appliedPromo = null;
+            }
+
+            const finalTotal = Math.max(0, subtotal - discount);
+            return { subtotal, discount, finalTotal };
+        }
+
+        function updateCartUI() {
+            saveState();
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const { subtotal, discount, finalTotal } = calculateTotals();
+
+            document.getElementById("nav-cart-count").textContent = totalItems;
+            document.getElementById("float-count").textContent = totalItems;
+            document.getElementById("float-total").textContent = formatRupiah(finalTotal);
+            document.getElementById("drawer-total-price").textContent = formatRupiah(finalTotal);
+
+            const discountRow = document.getElementById("discount-row");
+            if (discount > 0 && appliedPromo) {
+                discountRow.classList.remove("hidden");
+                document.getElementById("applied-promo-label").textContent = appliedPromo.code;
+                document.getElementById("drawer-discount-amount").textContent = "-" + formatRupiah(discount);
+            } else {
+                discountRow.classList.add("hidden");
+            }
+
+            const floatBar = document.getElementById("floating-cart-bar");
+            const isAboutVisible = !document.getElementById("page-about").classList.contains("hidden");
+            if (totalItems > 0 && !isAboutVisible) {
+                floatBar.classList.remove("translate-y-28", "opacity-0", "pointer-events-none");
+                floatBar.classList.add("translate-y-0", "opacity-100");
+            } else {
+                floatBar.classList.add("translate-y-28", "opacity-0", "pointer-events-none");
+                floatBar.classList.remove("translate-y-0", "opacity-100");
+            }
+
+            const container = document.getElementById("cart-items-container");
+            const toolsBar = document.getElementById("cart-tools-bar");
+            const promoSection = document.getElementById("promo-section");
+            const formSection = document.getElementById("checkout-form-section");
+            const footerSection = document.getElementById("cart-footer");
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 px-4">
+                        <div class="w-16 h-16 bg-fege-light border-2 border-fege-black rounded-2xl flex items-center justify-center text-3xl mx-auto mb-3">
+                            🛒
+                        </div>
+                        <p class="font-display font-bold text-lg text-fege-black">Keranjang Masih Kosong</p>
+                        <p class="text-xs text-gray-600 mt-1">Yuk pilih menu Pisang FeGe favoritmu terlebih dahulu!</p>
+                    </div>
+                `;
+                toolsBar.classList.add("hidden");
+                promoSection.classList.add("hidden");
+                formSection.classList.add("hidden");
+                footerSection.classList.add("hidden");
+                return;
+            }
+
+            toolsBar.classList.remove("hidden");
+            document.getElementById("cart-summary-count").textContent = `${totalItems} porsi di keranjang`;
+            promoSection.classList.remove("hidden");
+            formSection.classList.remove("hidden");
+            footerSection.classList.remove("hidden");
+
+            container.innerHTML = cart.map((item, idx) => {
+                const mixText = item.mixFlavors.length > 0 
+                    ? `<p class="text-xs font-bold text-amber-800 mt-0.5">• Rasa: ${item.mixFlavors.join(" & ")}</p>` 
+                    : "";
+                const toppingText = item.toppings.length > 0 
+                    ? `<p class="text-xs font-semibold text-gray-700 mt-0.5">+ Extra: ${item.toppings.map(t => t.name).join(", ")}</p>` 
+                    : "";
+                const noteText = item.note 
+                    ? `<p class="text-[11px] italic text-gray-500 mt-0.5">"Catatan: ${item.note}"</p>` 
+                    : "";
+
+                return `
+                    <div class="bg-fege-light/60 border-2 border-fege-black rounded-2xl p-3.5 flex items-start justify-between gap-3">
+                        <div class="flex-1">
+                            <h4 class="font-display font-bold text-base text-fege-black">${item.name}</h4>
+                            ${mixText}
+                            ${toppingText}
+                            ${noteText}
+                            <p class="font-extrabold text-sm text-fege-black mt-1.5">${formatRupiah(item.unitPrice * item.qty)}</p>
+                        </div>
+                        <div class="flex items-center gap-2 bg-white border-2 border-fege-black rounded-xl p-1 shrink-0">
+                            <button onclick="updateCartItemQty(${idx}, -1)" class="w-7 h-7 rounded-lg font-extrabold hover:bg-fege-yellow">-</button>
+                            <span class="font-extrabold text-xs w-5 text-center">${item.qty}</span>
+                            <button onclick="updateCartItemQty(${idx}, 1)" class="w-7 h-7 bg-fege-black text-fege-yellow rounded-lg font-extrabold">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function updatePaymentInfo() {
+            const selected = document.querySelector('input[name="payment_method"]:checked').value;
+            const info = STORE_CONFIG.paymentDetails[selected];
+            const box = document.getElementById("payment-detail-box");
+
+            let copyBtnHtml = "";
+            if (info.copyText) {
+                copyBtnHtml = `
+                    <button type="button" onclick="copyTextToClipboard('${info.copyText}', 'Nomor ${info.copyText} berhasil disalin!')" 
+                            class="mt-1 inline-flex items-center gap-1.5 bg-fege-yellow text-fege-black px-2.5 py-1 rounded-lg font-extrabold text-[11px] hover:bg-fege-amber transition">
+                        <i class="fa-regular fa-copy"></i> Salin Nomor (${info.copyText})
+                    </button>
+                `;
+            }
+
+            box.innerHTML = `
+                <p class="font-extrabold text-white flex items-center gap-1.5">
+                    <i class="fa-solid fa-circle-info text-fege-yellow"></i> ${info.title}
+                </p>
+                <p class="text-gray-200 leading-relaxed">${info.desc}</p>
+                ${copyBtnHtml}
+            `;
+        }
+
+        function copyTextToClipboard(text, successMsg) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast(successMsg);
+                }).catch(() => {
+                    fallbackCopyText(text, successMsg);
+                });
+            } else {
+                fallbackCopyText(text, successMsg);
+            }
+        }
+
+        function fallbackCopyText(text, successMsg) {
+            const tempArea = document.createElement("textarea");
+            tempArea.value = text;
+            tempArea.style.position = "fixed";
+            tempArea.style.opacity = "0";
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempArea);
+            showToast(successMsg);
+        }
+
+        function buildOrderMessage() {
+            const custName = document.getElementById("cust-name").value.trim() || "-";
+            const pickupTime = document.getElementById("pickup-time").value.trim() || "-";
+            const paymentMethod = document.querySelector('input[name="payment_method"]:checked').value;
+            const { subtotal, discount, finalTotal } = calculateTotals();
+
+            let itemsText = "";
+            cart.forEach((item, index) => {
+                const sub = item.unitPrice * item.qty;
+                itemsText += `${index + 1}. *${item.name}* (${item.qty}x) — ${formatRupiah(sub)}\n`;
+                if (item.mixFlavors.length > 0) {
+                    itemsText += `   • Pilihan Rasa: ${item.mixFlavors.join(" & ")}\n`;
+                }
+                if (item.toppings.length > 0) {
+                    itemsText += `   • Extra Topping: ${item.toppings.map(t => t.name).join(", ")}\n`;
+                }
+                if (item.note) {
+                    itemsText += `   • Catatan: ${item.note}\n`;
+                }
+            });
+
+            let promoLine = "";
+            if (discount > 0 && appliedPromo) {
+                promoLine = `• Subtotal: ${formatRupiah(subtotal)}\n• Diskon (${appliedPromo.code}): -${formatRupiah(discount)}\n`;
+            }
+
+            return `Halo *${STORE_CONFIG.storeName}*! 🍌
+Saya mau pesan untuk *AMBIL SENDIRI DI TOKO (Self Pick-Up)*:
+
+*DATA PEMESAN*
+• Nama: ${custName}
+• Jam Ambil: ${pickupTime}
+• Lokasi Toko: ${STORE_CONFIG.address}
+
+*DETAIL PESANAN*
+${itemsText}
+${promoLine}*TOTAL BAYAR: ${formatRupiah(finalTotal)}*
+*Metode Pembayaran:* ${paymentMethod}
+
+Mohon konfirmasi pesanan saya ya Kak, terima kasih! 🙏`;
+        }
+
+        function copyOrderSummary() {
+            if (cart.length === 0) return;
+            const text = buildOrderMessage();
+            copyTextToClipboard(text, "Rincian pesanan berhasil disalin!");
+        }
+
+        function sendWhatsAppOrder() {
+            if (cart.length === 0) return;
+
+            const custName = document.getElementById("cust-name").value.trim();
+            const pickupTime = document.getElementById("pickup-time").value.trim();
+
+            if (!custName) {
+                showToast("Mohon isi Nama Pemesan terlebih dahulu!");
+                document.getElementById("cust-name").focus();
+                return;
+            }
+            if (!pickupTime) {
+                showToast("Mohon isi Estimasi Jam Pengambilan!");
+                document.getElementById("pickup-time").focus();
+                return;
+            }
+
+            saveState();
+            const message = buildOrderMessage();
+            const encodedMessage = encodeURIComponent(message);
+            const waUrl = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodedMessage}`;
+            
+            window.open(waUrl, "_blank");
+        }
+                // Logika Tombol Back to Top
+        const backToTopBtn = document.getElementById("back-to-top-btn");
+
+        window.addEventListener("scroll", () => {
+            if (!backToTopBtn) return;
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.remove("opacity-0", "translate-y-6", "pointer-events-none");
+                backToTopBtn.classList.add("opacity-100", "translate-y-0");
+            } else {
+                backToTopBtn.classList.add("opacity-0", "translate-y-6", "pointer-events-none");
+                backToTopBtn.classList.remove("opacity-100", "translate-y-0");
+            }
+        });
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+
+    </script>
+</body>
+</html>
