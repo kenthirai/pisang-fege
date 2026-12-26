@@ -14,7 +14,7 @@
     "promoEnabled": false,
     "_bagian_banner_bawah_hero": "=== BANNER DI BAWAH HERO (enabled: false untuk menyembunyikan; isi 'image' jika ingin pakai banner gambar) ===",
     "promoBanner": {
-      "enabled": false,
+      "enabled": true,
       "image": "images/banner.webp",
       "imageAlt": "Banner Promo Pisang FeGe",
       "imageLink": "#",
